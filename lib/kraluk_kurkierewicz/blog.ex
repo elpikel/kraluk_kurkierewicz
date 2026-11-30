@@ -84,7 +84,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "slup-energetyczny-na-dzialce-odszkodowanie",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       service: "sluzebnosc-przesylu",
       title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
       meta_title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
@@ -145,7 +145,7 @@ defmodule KralukKurkierewicz.Blog do
       slug: "zawyzony-metraz-scianki-dzialowe",
       meta_title: "Zawyżony (zaniżony) metraż - zwrot za ścianki działowe",
       author: "milena-kraluk",
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       service: "zawyzony-metraz",
       title: "Zawyżony metraż przez ścianki działowe. Czy można odzyskać część ceny mieszkania?",
       date: ~D[2026-09-23],

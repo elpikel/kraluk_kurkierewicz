@@ -523,7 +523,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "upadlosc-konsumencka" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak krok po kroku przebiega upadłość konsumencka?",
@@ -659,7 +659,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-spadkowe" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       lead: "milena-kraluk",
       sections: [
         {"Kto dziedziczy z testamentu, a kto bez testamentu?",
@@ -681,6 +681,12 @@ defmodule KralukKurkierewicz.ServiceDetails do
          [
            "Najbliżsi spadkodawcy — zstępni, małżonek i rodzice — którzy zostali pominięci w testamencie albo przy darowiznach, mogą żądać od spadkobierców zapłaty zachowku. Jest to roszczenie pieniężne, a nie udział w majątku spadkowym, i przedawnia się z upływem pięciu lat.",
            "Wysokość zachowku, doliczanie darowizn, wydziedziczenie i przebieg sprawy opisujemy na osobnej stronie: [zachowek — adwokat w Gdańsku](/uslugi/zachowek)."
+         ]},
+        {"Jak napisać testament, żeby był ważny — własnoręcznie czy u notariusza?",
+         [
+           "Testament własnoręczny trzeba napisać w całości pismem ręcznym, podpisać i opatrzyć datą (art. 949 § 1 k.c.) — wydruk komputerowy z samym podpisem jest nieważny. Testament notarialny ma formę aktu notarialnego (art. 950 k.c.); notariusz czuwa nad zachowaniem formy i jednoznacznością rozrządzeń, co ogranicza ryzyko późniejszych sporów. Obie formy mają tę samą moc: późniejszy testament własnoręczny może odwołać wcześniejszy notarialny.",
+           "Testament może zawierać rozrządzenia tylko jednego spadkodawcy — małżonkowie nie mogą sporządzić wspólnego testamentu (art. 942 k.c.). Sporządza się go osobiście, nie przez pełnomocnika, i wymaga to pełnej zdolności do czynności prawnych (art. 944 k.c.). Jeżeli konkretny przedmiot — na przykład mieszkanie — ma przypaść określonej osobie już z chwilą otwarcia spadku, potrzebny jest zapis windykacyjny, który można zamieścić wyłącznie w testamencie notarialnym (art. 981¹ § 1 k.c.).",
+           "Spadkodawca może w każdej chwili zmienić albo odwołać testament: sporządzając nowy, niszcząc dotychczasowy albo nanosząc w nim zmiany (art. 943 i 946 k.c.). Jeżeli nowy testament nie odwołuje wyraźnie poprzedniego, tracą moc tylko te postanowienia wcześniejszego, których nie da się pogodzić z treścią nowego (art. 947 k.c.)."
          ]},
         {"Co zrobić, gdy testament budzi wątpliwości?",
          [
@@ -980,7 +986,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "prawa-konsumentow" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       lead: "milena-kraluk",
       sections: [
         {"Reklamacja czy gwarancja — z czego skorzystać?",
@@ -1260,7 +1266,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "restrukturyzacja" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jakie są rodzaje postępowań restrukturyzacyjnych?",
@@ -1288,6 +1294,12 @@ defmodule KralukKurkierewicz.ServiceDetails do
          [
            "Propozycje układowe mogą przewidywać odroczenie terminu płatności, rozłożenie spłaty na raty, zmniejszenie wysokości zobowiązań oraz zamianę wierzytelności na udziały lub akcje. Wierzycieli można podzielić na grupy o różnych warunkach, na przykład według wysokości wierzytelności.",
            "Wierzyciele akceptują układ, gdy daje im więcej niż upadłość dłużnika — dlatego propozycje muszą być wiarygodne i oparte na realnej prognozie przychodów. Jeżeli restrukturyzacja nie rokuje powodzenia, trzeba ocenić obowiązek złożenia wniosku o ogłoszenie upadłości."
+         ]},
+        {"Czy można ogłosić upadłość jednoosobowej działalności gospodarczej?",
+         [
+           "Jednoosobowa działalność gospodarcza nie jest odrębnym podmiotem — niewypłacalny jest sam przedsiębiorca, który za długi firmy odpowiada całym majątkiem, także prywatnym. Dopóki firma ma szanse na dalsze działanie, może on zawrzeć układ z wierzycielami w postępowaniu restrukturyzacyjnym. Jeżeli stał się niewypłacalny, powinien w ciągu 30 dni złożyć wniosek o ogłoszenie upadłości (art. 21 ust. 1 Prawa upadłościowego) — jest to upadłość przedsiębiorcy, a nie upadłość konsumencka.",
+           "Upadłość przedsiębiorcy stawia wyższe wymagania: opłata od wniosku wynosi 1 000 zł, dochodzi do niej zaliczka na wydatki w wysokości przeciętnego miesięcznego wynagrodzenia, a sąd oddala wniosek, gdy majątek dłużnika nie wystarcza na pokrycie kosztów postępowania. Po zakończeniu postępowania przedsiębiorca będący osobą fizyczną może wnosić o ustalenie planu spłaty i umorzenie pozostałych zobowiązań.",
+           "Kto zakończył działalność i został wykreślony z CEIDG, może natomiast skorzystać z [upadłości konsumenckiej](/uslugi/upadlosc-konsumencka) — również co do długów z okresu prowadzenia firmy. Wybór drogi i kolejność kroków warto ustalić jeszcze przed zamknięciem firmy."
          ]}
       ],
       documents: [
@@ -1430,7 +1442,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "prawo-medyczne" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       lead: "milena-kraluk",
       sections: [
         {"Jak zarejestrować gabinet lub podmiot leczniczy?",
@@ -1471,7 +1483,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "spory-gospodarcze" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-11-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak przygotować się do sporu z kontrahentem?",

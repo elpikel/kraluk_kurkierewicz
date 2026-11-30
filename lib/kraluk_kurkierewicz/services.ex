@@ -433,7 +433,7 @@ defmodule KralukKurkierewicz.Services do
         "Dochodzenie roszczeń wynikających z umów konsumenckich oraz ochrona przed nieuczciwymi praktykami przedsiębiorców.",
       name: "Ochrona praw konsumentów",
       title: "Ochrona praw konsumentów — adwokat w Gdańsku",
-      meta_title: "Prawa konsumenta - adwokat Gdańsk",
+      meta_title: "Prawa konsumenta - kancelaria adwokacka Gdańsk",
       description:
         "Reklamacje, odstąpienie od umowy, niedozwolone postanowienia umowne i spory z przedsiębiorcami. Kancelaria adwokacka Kraluk Kurkierewicz w Gdańsku.",
       lead:
@@ -474,7 +474,7 @@ defmodule KralukKurkierewicz.Services do
         "Pomagamy uporządkować sprawy spadkowe — od stwierdzenia nabycia spadku, przez przyjęcie lub odrzucenie spadku, po dział spadku.",
       intro: [
         "Sprawy spadkowe zbiegają się zwykle z trudnym okresem po stracie bliskiej osoby. Jednocześnie wymagają podjęcia decyzji w ściśle określonych terminach — przede wszystkim co do przyjęcia lub odrzucenia spadku.",
-        "Wyjaśniamy, jakie prawa i obowiązki przysługują spadkobiercom, a następnie prowadzimy sprawę przed sądem lub notariuszem. Roszczenia osób pominiętych w testamencie opisujemy osobno na stronie o [zachowku](/uslugi/zachowek); gdy w skład spadku wchodzi przedsiębiorstwo, pomagamy także zaplanować [sukcesję firmy](/uslugi/sukcesja-firm)."
+        "Wyjaśniamy, co prawo spadkowe oznacza dla spadkobierców — jakie mają prawa i obowiązki — a następnie prowadzimy sprawę przed sądem lub notariuszem. Roszczenia osób pominiętych w testamencie opisujemy osobno na stronie o [zachowku](/uslugi/zachowek); gdy w skład spadku wchodzi przedsiębiorstwo, pomagamy także zaplanować [sukcesję firmy](/uslugi/sukcesja-firm)."
       ],
       scope: [
         {"Stwierdzenie nabycia spadku",
@@ -841,7 +841,7 @@ defmodule KralukKurkierewicz.Services do
       description:
         "Obsługa prawna gabinetów, klinik i podmiotów leczniczych: umowy, dokumentacja medyczna, prawa pacjenta, spory. Kancelaria Kraluk Kurkierewicz, Gdańsk.",
       lead:
-        "Zapewniamy obsługę prawną gabinetów, klinik i innych podmiotów leczniczych — od umów i dokumentacji po spory z pacjentami.",
+        "Zapewniamy obsługę prawną gabinetów, przychodni, klinik i innych podmiotów leczniczych — od umów i dokumentacji po spory z pacjentami.",
       intro: [
         "Działalność lecznicza podlega szczególnym wymogom — od rejestracji podmiotu, przez prowadzenie dokumentacji medycznej, po przestrzeganie praw pacjenta. Uchybienia w tym zakresie mogą prowadzić do odpowiedzialności cywilnej, zawodowej i administracyjnej.",
         "Pomagamy uporządkować dokumentację i umowy, a w razie sporu reprezentujemy podmioty lecznicze przed sądami. Ochronę danych o zdrowiu opisujemy szerzej na stronie o [RODO](/uslugi/rodo)."
@@ -871,7 +871,7 @@ defmodule KralukKurkierewicz.Services do
         "Reprezentacja przedsiębiorców w sporach z kontrahentami oraz postępowaniach sądowych związanych z prowadzeniem działalności.",
       name: "Spory gospodarcze",
       title: "Spory gospodarcze — adwokat w Gdańsku",
-      meta_title: "Spory gospodarcze - adwokat Gdańsk",
+      meta_title: "Spory i sprawy gospodarcze - adwokat Gdańsk",
       description:
         "Reprezentacja przedsiębiorców w sporach z kontrahentami i postępowaniach w sprawach gospodarczych. Kancelaria adwokacka Kraluk Kurkierewicz w Gdańsku.",
       lead:
@@ -1342,7 +1342,8 @@ defmodule KralukKurkierewicz.Services do
   }
 
   # More questions per page, taken from what people actually type into Google:
-  # autocomplete suggestions collected on 2026-11-23 for each topic ("ile kosztuje…",
+  # autocomplete suggestions collected on 2026-11-23 (testament and sole-trader
+  # insolvency questions: 2026-11-30, after Search Console queries) for each topic ("ile kosztuje…",
   # "czy…", "kiedy…"), limited to legal questions within the scope of the page.
   # Answers are our own, written from the statutes. Plain text only (JSON-LD).
   @searched %{
@@ -1407,6 +1408,10 @@ defmodule KralukKurkierewicz.Services do
        "Nie da się tego określić z góry. Czas zależy od kompletności wniosku, liczby wierzycieli i tego, czy trzeba sprzedać majątek; gdy majątku nie ma, postępowanie jest zwykle krótsze. Sam plan spłaty trwa do trzech lat, a w określonych przypadkach od trzech do siedmiu."},
       {"Czy długi po upadłości przechodzą na dzieci lub małżonka?",
        "Nie. Sama więź rodzinna nie tworzy obowiązku spłaty cudzych długów. Inaczej jest ze współkredytobiorcą lub poręczycielem — umorzenie zobowiązań upadłego nie zwalnia ich z długu."},
+      {"Czy prowadząc jednoosobową działalność gospodarczą, można ogłosić upadłość konsumencką?",
+       "Nie. Upadłość konsumencka jest przeznaczona dla osób fizycznych nieprowadzących działalności gospodarczej. Czynny przedsiębiorca może złożyć wniosek o upadłość na zasadach przewidzianych dla przedsiębiorców albo skorzystać z restrukturyzacji. Po zakończeniu działalności i wykreśleniu z CEIDG upadłość konsumencka staje się dostępna — obejmuje także długi z okresu prowadzenia firmy."},
+      {"Czy osoba prywatna może zrestrukturyzować długi bez ogłaszania upadłości?",
+       "Tak. Osoba fizyczna nieprowadząca działalności gospodarczej może złożyć wniosek o otwarcie postępowania o zawarcie układu na zgromadzeniu wierzycieli. Układ pozwala rozłożyć długi na raty albo częściowo je zmniejszyć bez sprzedaży całego majątku przez syndyka. Wymaga jednak dochodów pozwalających pokryć koszty postępowania i wykonać układ oraz zgody wymaganej większości wierzycieli."},
       {"Czy wniosek o upadłość konsumencką można złożyć samodzielnie?",
        "Tak, udział adwokata nie jest obowiązkowy. Wniosek składa się przez Krajowy Rejestr Zadłużonych albo na formularzu. Trzeba w nim rzetelnie opisać majątek, wierzycieli i przyczyny niewypłacalności, bo braki i nieścisłości utrudniają oddłużenie."},
       {"Jakie są skutki ogłoszenia upadłości konsumenckiej?",
@@ -1461,6 +1466,16 @@ defmodule KralukKurkierewicz.Services do
        "Gdy krąg spadkobierców jest jasny, a dokumenty kompletne, sąd może wydać postanowienie na pierwszej rozprawie. Spór o ważność testamentu albo konieczność odszukania spadkobierców wydłuża postępowanie."},
       {"Czy testament napisany odręcznie jest ważny?",
        "Tak, jeżeli spadkodawca napisał go w całości pismem ręcznym, podpisał i opatrzył datą. Brak daty nie powoduje nieważności, o ile nie wywołuje wątpliwości co do zdolności spadkodawcy do sporządzenia testamentu, jego treści albo wzajemnego stosunku kilku testamentów. Testament napisany na komputerze i jedynie podpisany jest nieważny."},
+      {"Czy testament musi być sporządzony u notariusza?",
+       "Nie. Testament własnoręczny — napisany w całości pismem ręcznym, podpisany i opatrzony datą — ma taką samą moc jak notarialny. Forma aktu notarialnego jest konieczna tylko dla zapisu windykacyjnego, czyli przekazania konkretnego przedmiotu określonej osobie już z chwilą otwarcia spadku."},
+      {"Ile kosztuje testament u notariusza?",
+       "Maksymalna taksa notarialna za testament wynosi 50 zł, za testament zawierający zapis zwykły, polecenie lub pozbawienie prawa do zachowku — 150 zł, a za testament z zapisem windykacyjnym — 200 zł. Do taksy dolicza się VAT oraz opłaty za wypisy aktu."},
+      {"Czy testament można zmienić?",
+       "Tak, w każdej chwili i bez podawania przyczyn. Spadkodawca może sporządzić nowy testament, zniszczyć dotychczasowy albo nanieść w nim zmiany. Gdy nowy testament nie odwołuje wyraźnie poprzedniego, tracą moc tylko te jego postanowienia, których nie da się pogodzić z nowym."},
+      {"Czy testament wyłącza prawo do zachowku?",
+       "Nie. Pominięcie w testamencie nie odbiera prawa do zachowku zstępnym, małżonkowi ani rodzicom spadkodawcy, którzy dziedziczyliby z ustawy. W testamencie można pozbawić ich zachowku tylko przez wydziedziczenie — dopuszczalne wyłącznie z przyczyn wymienionych w ustawie i wskazanych w testamencie."},
+      {"Ile jest czasu na podważenie testamentu?",
+       "Na nieważność testamentu sporządzonego bez świadomości lub swobody, pod wpływem błędu albo groźby nie można się powołać po upływie trzech lat od dnia, w którym osoba mająca w tym interes dowiedziała się o przyczynie nieważności, a w każdym razie po upływie dziesięciu lat od otwarcia spadku. Terminy te nie dotyczą zarzutu niezachowania formy testamentu."},
       {"Czy dział spadku jest obowiązkowy?",
        "Nie. Spadkobiercy mogą pozostać współwłaścicielami majątku spadkowego bezterminowo, a żądanie działu spadku nie ulega przedawnieniu. Bez działu każda ważniejsza decyzja dotycząca wspólnego majątku wymaga jednak zgody współspadkobierców."}
     ],
@@ -1519,6 +1534,10 @@ defmodule KralukKurkierewicz.Services do
        "Sąd restrukturyzacyjny oraz — zależnie od rodzaju postępowania — nadzorca układu, nadzorca sądowy albo zarządca. Funkcje te pełnią licencjonowani doradcy restrukturyzacyjni."},
       {"Czy jednoosobowa firma może przejść restrukturyzację?",
        "Tak. Postępowanie restrukturyzacyjne jest dostępne także dla osób fizycznych prowadzących działalność gospodarczą."},
+      {"Jak ogłosić upadłość jednoosobowej działalności gospodarczej?",
+       "Wniosek składa przedsiębiorca — elektronicznie, przez Krajowy Rejestr Zadłużonych — do sądu upadłościowego. Opłata wynosi 1 000 zł, a wraz z wnioskiem uiszcza się zaliczkę na wydatki. Upadłość obejmuje cały majątek przedsiębiorcy, także prywatny, bo jednoosobowa firma nie jest odrębnym podmiotem."},
+      {"Na czym polega restrukturyzacja długów firmy?",
+       "Na zawarciu z wierzycielami układu, który zmienia warunki spłaty: odracza terminy, rozkłada dług na raty albo zmniejsza jego wysokość. Układ przyjęty przez wymaganą większość i zatwierdzony przez sąd wiąże także tych wierzycieli objętych układem, którzy głosowali przeciw."},
       {"Co restrukturyzacja oznacza dla pracowników?",
        "Umowy o pracę trwają nadal. Wierzytelności ze stosunku pracy mogą zostać objęte układem tylko za zgodą pracownika. Ułatwienia w redukcji zatrudnienia przewiduje jedynie postępowanie sanacyjne."}
     ],
