@@ -85,13 +85,13 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       assert html =~ "adw. Michał Kurkierewicz"
       assert html =~ ~s(id="autor")
       assert html =~ "Zaktualizowano:"
-      assert html =~ "22 listopada 2026"
+      assert html =~ ~s(id="post-category-link")
       assert html =~ "isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20030600535"
       assert html =~ ~s(href="/uslugi/upadlosc-konsumencka")
 
       article = html |> json_ld_graph() |> Enum.find(&(&1["@type"] == "Article"))
       assert article["author"]["@id"] =~ "#michal-kurkierewicz"
-      assert article["dateModified"] == "2026-11-22"
+      assert article["dateModified"] == Date.to_iso8601(post.updated)
       assert article["datePublished"] == Date.to_iso8601(post.date)
     end
 

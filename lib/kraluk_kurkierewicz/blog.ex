@@ -37,9 +37,23 @@ defmodule KralukKurkierewicz.Blog do
 
   @posts [
     %Post{
+      slug: "stwierdzenie-nabycia-spadku",
+      author: "michal-kurkierewicz",
+      service: "sprawy-spadkowe",
+      title: "Jak potwierdzić prawo do spadku? Stwierdzenie nabycia spadku krok po kroku",
+      meta_title: "Stwierdzenie nabycia spadku - krok po kroku, koszty, terminy",
+      date: ~D[2026-12-01],
+      date_display: "1 grudnia 2026",
+      category: "Prawo spadkowe",
+      excerpt:
+        "Ustalenie, kto dziedziczy po zmarłym i w jakiej części, stanowi podstawę i punkt wyjścia do dalszych czynności dotyczących spadku. Spadkobiercy nabywają spadek z chwilą śmierci spadkodawcy. Aby wykazać swoje prawa, na przykład przy wpisie do księgi wieczystej, posługują się dokumentem potwierdzającym dziedziczenie. W typowej sprawie krajowej jest to prawomocne postanowienie sądu o stwierdzeniu nabycia spadku albo zarejestrowany akt poświadczenia dziedziczenia sporządzony przez notariusza.",
+      description:
+        "Stwierdzenie nabycia spadku krok po kroku: sąd czy notariusz, kto składa wniosek, jakie dokumenty, ile to kosztuje i jakie terminy obowiązują."
+    },
+    %Post{
       slug: "zasiedzenie-sluzebnosci-przesylu-wyrok-tk",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-01],
       service: "sluzebnosc-przesylu",
       title: "Zasiedzenie służebności przesyłu po wyroku TK - co z przegranymi sprawami?",
       meta_title: "Zasiedzenie służebności przesyłu po wyroku TK P 10/16",
@@ -54,7 +68,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "przesuniecie-slupa-energetycznego-na-dzialce",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-01],
       service: "sluzebnosc-przesylu",
       title: "Czy można przesunąć słup energetyczny na działce? Słup a budowa domu",
       meta_title: "Przesunięcie słupa energetycznego na działce a budowa domu",
@@ -69,7 +83,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "ile-za-slup-energetyczny-na-dzialce",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-01],
       service: "sluzebnosc-przesylu",
       title: "Ile można dostać za słup energetyczny na działce i za ile lat wstecz?",
       meta_title: "Ile za słup energetyczny na działce? Wynagrodzenie i terminy",
@@ -84,7 +98,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "slup-energetyczny-na-dzialce-odszkodowanie",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-11-30],
+      updated: ~D[2026-12-01],
       service: "sluzebnosc-przesylu",
       title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
       meta_title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
@@ -99,7 +113,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "kredyt-po-rozwodzie",
       author: "milena-kraluk",
-      updated: ~D[2026-11-22],
+      updated: ~D[2026-12-01],
       service: "podzial-majatku",
       title: "Kredyt hipoteczny po rozwodzie - co z ratami i mieszkaniem?",
       meta_title: "Kredyt po rozwodzie - podział majątku i hipoteka",
@@ -114,7 +128,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "upadlosc-konsumencka",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-11-22],
+      updated: ~D[2026-12-01],
       service: "upadlosc-konsumencka",
       title: "Upadłość konsumencka - czy pozwala uwolnić się od długów?",
       meta_title: "Upadłość konsumencka - jak uwolnić się od długów?",
@@ -129,7 +143,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "wysokosc-alimentow-na-dziecko",
       author: "milena-kraluk",
-      updated: ~D[2026-11-22],
+      updated: ~D[2026-12-01],
       service: "alimenty",
       title: "Ile wynoszą alimenty na dziecko i jak sąd ustala ich wysokość?",
       meta_title: "Wysokość alimentów na dziecko - jak ją ustalić?",
@@ -145,7 +159,7 @@ defmodule KralukKurkierewicz.Blog do
       slug: "zawyzony-metraz-scianki-dzialowe",
       meta_title: "Zawyżony (zaniżony) metraż - zwrot za ścianki działowe",
       author: "milena-kraluk",
-      updated: ~D[2026-11-30],
+      updated: ~D[2026-12-01],
       service: "zawyzony-metraz",
       title: "Zawyżony metraż przez ścianki działowe. Czy można odzyskać część ceny mieszkania?",
       date: ~D[2026-09-23],

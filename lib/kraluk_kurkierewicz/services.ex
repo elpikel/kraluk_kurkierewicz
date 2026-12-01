@@ -62,7 +62,18 @@ defmodule KralukKurkierewicz.Services do
        "WDU20130000403"},
     uoc:
       {"Ustawa z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, Ubezpieczeniowym Funduszu Gwarancyjnym i Polskim Biurze Ubezpieczycieli Komunikacyjnych",
-       "WDU20031241152"}
+       "WDU20031241152"},
+    notariat: {"Ustawa z dnia 14 lutego 1991 r. — Prawo o notariacie", "WDU19910220091"},
+    psd: {"Ustawa z dnia 28 lipca 1983 r. o podatku od spadków i darowizn", "WDU19830450207"},
+    rejestr_spadkowy:
+      {"Rozporządzenie Ministra Sprawiedliwości z dnia 7 września 2016 r. w sprawie sposobu uiszczania i wysokości opłat za wpisy dokonywane w Rejestrze Spadkowym przez notariusza albo sąd",
+       "WDU20160001420"},
+    taksa_notarialna:
+      {"Rozporządzenie Ministra Sprawiedliwości z dnia 28 czerwca 2004 r. w sprawie maksymalnych stawek taksy notarialnej",
+       "WDU20041481564"},
+    spadki_ue:
+      {"Rozporządzenie Parlamentu Europejskiego i Rady (UE) nr 650/2012 (sprawy spadkowe i europejskie poświadczenie spadkowe)",
+       "https://eur-lex.europa.eu/eli/reg/2012/650/oj"}
   }
 
   # Order of the two "Specjalizacje" columns on the home page.

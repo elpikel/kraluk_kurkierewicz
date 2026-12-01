@@ -12,7 +12,17 @@
         class="max-w-[880px] rounded-[14px] border border-line-soft bg-cream p-[clamp(1.5rem,3.5vw,2.75rem)] shadow-card transition duration-250 hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <p class="m-0 text-[.88rem] font-semibold text-brass-deep">
-          <time datetime={Date.to_iso8601(post.date)}>{post.date_display}</time> · {post.category}
+          <time datetime={Date.to_iso8601(post.date)}>{post.date_display}</time>
+          ·
+          <a
+            :if={post.service}
+            class="underline decoration-brass/40 underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink"
+            href={~p"/uslugi/#{post.service}"}
+            id={"post-category-link-#{post.slug}"}
+          >
+            {post.category}
+          </a>
+          <span :if={!post.service}>{post.category}</span>
         </p>
         <h2 class="mt-[.45rem] mb-[.8rem] text-[clamp(1.6rem,2.8vw,2.2rem)]">
           <a class="text-ink hover:text-ink-deep" href={~p"/blog/#{post.slug}"}>{post.title}</a>

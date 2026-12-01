@@ -35,7 +35,7 @@ defmodule KralukKurkierewicz.Team do
       name_instrumental: "Michałem Kurkierewiczem",
       # See the note on the other partner's `services`.
       services:
-        ~w(zawyzony-metraz nieruchomosci sluzebnosc-przesylu upadlosc-konsumencka obsluga-przedsiebiorcow zakladanie-spolek umowy
+        ~w(zawyzony-metraz nieruchomosci sluzebnosc-przesylu upadlosc-konsumencka sprawy-spadkowe obsluga-przedsiebiorcow zakladanie-spolek umowy
                    egzekucja-wierzytelnosci restrukturyzacja obsluga-korporacyjna
                    nowe-technologie sukcesja-firm spory-gospodarcze rodo),
       display_name: "adw. Michał Kurkierewicz",
@@ -43,7 +43,7 @@ defmodule KralukKurkierewicz.Team do
       role: "Partner, adwokat",
       image: "/images/michal-kurkierewicz.webp",
       # Date of the last change to this partner's page (sitemap `lastmod`).
-      updated: ~D[2026-11-24],
+      updated: ~D[2026-12-01],
       # Profile URLs for JSON-LD `sameAs`, e.g. the rejestradwokatow.pl entry.
       same_as: ["https://rejestradwokatow.pl/adwokat/kurkierewicz-micha-81186"],
       bio:
