@@ -55,6 +55,7 @@ defmodule KralukKurkierewiczWeb.PageController do
           post: post,
           author: Team.get!(post.author),
           service: post.service && Services.get(post.service),
+          category_service: Services.get(Blog.category_service(post) || ""),
           related: Blog.related(post)
         )
     end

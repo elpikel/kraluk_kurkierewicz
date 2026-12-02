@@ -17,7 +17,7 @@
           <a
             :if={post.service}
             class="underline decoration-brass/40 underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink"
-            href={~p"/uslugi/#{post.service}"}
+            href={~p"/uslugi/#{KralukKurkierewicz.Blog.category_service(post)}"}
             id={"post-category-link-#{post.slug}"}
           >
             {post.category}

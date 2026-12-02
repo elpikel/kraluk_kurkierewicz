@@ -10,14 +10,14 @@
         <time datetime={Date.to_iso8601(@post.date)}>{@post.date_display}</time>
         ·
         <a
-          :if={@service}
+          :if={@category_service}
           class="underline decoration-brass/40 underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink"
-          href={~p"/uslugi/#{@service.slug}"}
+          href={~p"/uslugi/#{@category_service.slug}"}
           id="post-category-link"
         >
           {@post.category}
         </a>
-        <span :if={!@service}>{@post.category}</span>
+        <span :if={!@category_service}>{@post.category}</span>
       </p>
       <h1 class="mt-[.8rem] mb-[1.1rem] text-[clamp(1.7rem,3vw,2.4rem)]">{@post.title}</h1>
       <div class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[.9rem] text-muted">

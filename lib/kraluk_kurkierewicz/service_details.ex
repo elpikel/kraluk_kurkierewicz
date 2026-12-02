@@ -102,7 +102,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "rozwod" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Kiedy sąd orzeknie rozwód?",
@@ -181,7 +181,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-rodzinne" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Co obejmuje władza rodzicielska i komu przysługuje po rozstaniu?",
@@ -362,7 +362,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "zachowek" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Komu przysługuje zachowek?",
@@ -732,7 +732,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "nieruchomosci" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-02],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Jak znieść współwłasność nieruchomości?",
@@ -986,7 +986,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "prawa-konsumentow" => %{
-      updated: ~D[2026-11-30],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Reklamacja czy gwarancja — z czego skorzystać?",

@@ -15,7 +15,10 @@ defmodule KralukKurkierewicz.Blog.Post do
     # Date of the last substantive content change; nil when never updated.
     :updated,
     # `KralukKurkierewicz.Services` slug the post links to
-    :service
+    :service,
+    # Other service slugs whose pages should list this post (it answers a
+    # question their readers have too). Add only genuinely on-topic pages.
+    also: []
   ]
 end
 
@@ -40,6 +43,7 @@ defmodule KralukKurkierewicz.Blog do
       slug: "stwierdzenie-nabycia-spadku",
       author: "michal-kurkierewicz",
       service: "sprawy-spadkowe",
+      also: ~w(zachowek),
       title: "Jak potwierdzić prawo do spadku? Stwierdzenie nabycia spadku krok po kroku",
       meta_title: "Stwierdzenie nabycia spadku - krok po kroku, koszty, terminy",
       date: ~D[2026-12-01],
@@ -70,6 +74,7 @@ defmodule KralukKurkierewicz.Blog do
       author: "michal-kurkierewicz",
       updated: ~D[2026-12-01],
       service: "sluzebnosc-przesylu",
+      also: ~w(nieruchomosci),
       title: "Czy można przesunąć słup energetyczny na działce? Słup a budowa domu",
       meta_title: "Przesunięcie słupa energetycznego na działce a budowa domu",
       date: ~D[2026-11-13],
@@ -100,6 +105,7 @@ defmodule KralukKurkierewicz.Blog do
       author: "michal-kurkierewicz",
       updated: ~D[2026-12-01],
       service: "sluzebnosc-przesylu",
+      also: ~w(nieruchomosci),
       title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
       meta_title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
       date: ~D[2026-10-28],
@@ -113,8 +119,9 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "kredyt-po-rozwodzie",
       author: "milena-kraluk",
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-02],
       service: "podzial-majatku",
+      also: ~w(rozwod),
       title: "Kredyt hipoteczny po rozwodzie - co z ratami i mieszkaniem?",
       meta_title: "Kredyt po rozwodzie - podział majątku i hipoteka",
       date: ~D[2026-11-04],
@@ -143,8 +150,9 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "wysokosc-alimentow-na-dziecko",
       author: "milena-kraluk",
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-02],
       service: "alimenty",
+      also: ~w(rozwod sprawy-rodzinne),
       title: "Ile wynoszą alimenty na dziecko i jak sąd ustala ich wysokość?",
       meta_title: "Wysokość alimentów na dziecko - jak ją ustalić?",
       date: ~D[2026-10-20],
@@ -161,6 +169,7 @@ defmodule KralukKurkierewicz.Blog do
       author: "milena-kraluk",
       updated: ~D[2026-12-01],
       service: "zawyzony-metraz",
+      also: ~w(nieruchomosci prawa-konsumentow),
       title: "Zawyżony metraż przez ścianki działowe. Czy można odzyskać część ceny mieszkania?",
       date: ~D[2026-09-23],
       date_display: "23 września 2026",
@@ -179,8 +188,21 @@ defmodule KralukKurkierewicz.Blog do
   def last_modified(%Post{updated: nil, date: date}), do: date
   def last_modified(%Post{updated: updated}), do: updated
 
-  @doc "Posts linked to the given service slug, newest first."
-  def posts_for_service(service), do: Enum.filter(list_posts(), &(&1.service == service))
+  # Categories spanning several service pages link to one overview page, so the
+  # same label never points to two different addresses.
+  @category_services %{"Prawo rodzinne" => "sprawy-rodzinne"}
+
+  @doc "`KralukKurkierewicz.Services` slug a post's category label links to."
+  def category_service(%Post{category: category, service: service}),
+    do: Map.get(@category_services, category, service)
+
+  @doc """
+  Posts shown on a service page, newest first: those written for `service` and
+  those that name it in `also:`. The list is curated by hand per post — a
+  related service alone does not make a post relevant.
+  """
+  def posts_for_service(service),
+    do: Enum.filter(list_posts(), &(&1.service == service or service in &1.also))
 
   @doc "Posts by the given author slug, newest first."
   def posts_by_author(author), do: Enum.filter(list_posts(), &(&1.author == author))

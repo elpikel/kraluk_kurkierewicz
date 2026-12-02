@@ -125,6 +125,35 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       assert html =~ ~s(href="/blog/wysokosc-alimentow-na-dziecko")
     end
 
+    test "service page also lists posts that name it in `also:`", %{conn: conn} do
+      html = conn |> get(~p"/uslugi/rozwod") |> html_response(200)
+      assert html =~ ~s(href="/blog/kredyt-po-rozwodzie")
+      assert html =~ ~s(href="/blog/wysokosc-alimentow-na-dziecko")
+
+      # nothing is borrowed automatically from related services
+      bankruptcy = conn |> get(~p"/uslugi/upadlosc-konsumencka") |> html_response(200)
+      refute bankruptcy =~ ~s(href="/blog/kredyt-po-rozwodzie")
+
+      for post <- Blog.list_posts(), slug <- post.also do
+        assert KralukKurkierewicz.Services.get(slug), "#{post.slug}: unknown service #{slug}"
+      end
+    end
+
+    test "a category label links to one service page on every post", %{conn: conn} do
+      index = conn |> get(~p"/blog") |> html_response(200)
+
+      for {_category, posts} <- Enum.group_by(Blog.list_posts(), & &1.category) do
+        assert [target] = posts |> Enum.map(&Blog.category_service/1) |> Enum.uniq()
+        assert KralukKurkierewicz.Services.get(target)
+
+        for post <- posts do
+          html = conn |> get(~p"/blog/#{post.slug}") |> html_response(200)
+          assert html =~ ~r{href="/uslugi/#{target}"\s+id="post-category-link"}
+          assert index =~ ~r{href="/uslugi/#{target}"\s+id="post-category-link-#{post.slug}"}
+        end
+      end
+    end
+
     test "unknown service is a 404", %{conn: conn} do
       assert conn |> get("/uslugi/nie-ma") |> response(404)
     end
