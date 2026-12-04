@@ -16,8 +16,8 @@ defmodule KralukKurkierewiczWeb.PageHTML do
   """
   attr :post, :map, required: true
 
-  def post_body(%{post: %{slug: "dzial-spadku"}} = assigns) do
-    dzial_spadku(assigns)
+  def post_body(%{post: %{slug: "dzial-spadku-jak-podzielic-majatek"}} = assigns) do
+    dzial_spadku_jak_podzielic_majatek(assigns)
   end
 
   def post_body(%{post: %{slug: "stwierdzenie-nabycia-spadku"}} = assigns) do

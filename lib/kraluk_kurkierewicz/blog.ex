@@ -40,7 +40,7 @@ defmodule KralukKurkierewicz.Blog do
 
   @posts [
     %Post{
-      slug: "dzial-spadku",
+      slug: "dzial-spadku-jak-podzielic-majatek",
       author: "michal-kurkierewicz",
       service: "sprawy-spadkowe",
       also: ~w(nieruchomosci),
