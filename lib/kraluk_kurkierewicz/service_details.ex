@@ -659,7 +659,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-spadkowe" => %{
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-04],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Kto dziedziczy z testamentu, a kto bez testamentu?",
@@ -732,7 +732,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "nieruchomosci" => %{
-      updated: ~D[2026-12-02],
+      updated: ~D[2026-12-04],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Jak znieść współwłasność nieruchomości?",

@@ -65,6 +65,9 @@ defmodule KralukKurkierewicz.Services do
        "WDU20031241152"},
     notariat: {"Ustawa z dnia 14 lutego 1991 r. — Prawo o notariacie", "WDU19910220091"},
     psd: {"Ustawa z dnia 28 lipca 1983 r. o podatku od spadków i darowizn", "WDU19830450207"},
+    pcc:
+      {"Ustawa z dnia 9 września 2000 r. o podatku od czynności cywilnoprawnych",
+       "WDU20000860959"},
     rejestr_spadkowy:
       {"Rozporządzenie Ministra Sprawiedliwości z dnia 7 września 2016 r. w sprawie sposobu uiszczania i wysokości opłat za wpisy dokonywane w Rejestrze Spadkowym przez notariusza albo sąd",
        "WDU20160001420"},

@@ -43,7 +43,7 @@ defmodule KralukKurkierewicz.Team do
       role: "Partner, adwokat",
       image: "/images/michal-kurkierewicz.webp",
       # Date of the last change to this partner's page (sitemap `lastmod`).
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-04],
       # Profile URLs for JSON-LD `sameAs`, e.g. the rejestradwokatow.pl entry.
       same_as: ["https://rejestradwokatow.pl/adwokat/kurkierewicz-micha-81186"],
       bio:

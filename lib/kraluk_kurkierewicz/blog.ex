@@ -40,8 +40,24 @@ defmodule KralukKurkierewicz.Blog do
 
   @posts [
     %Post{
+      slug: "dzial-spadku",
+      author: "michal-kurkierewicz",
+      service: "sprawy-spadkowe",
+      also: ~w(nieruchomosci),
+      title: "Jak podzielić majątek między spadkobierców? Dział spadku krok po kroku",
+      meta_title: "Dział spadku krok po kroku - sąd, umowa, spłaty, koszty",
+      date: ~D[2026-12-04],
+      date_display: "4 grudnia 2026",
+      category: "Prawo spadkowe",
+      excerpt:
+        "Stwierdzenie nabycia spadku pozwala ustalić, kto dziedziczy i jaki udział w spadku przysługuje każdemu ze spadkobierców. Gdy spadek przypada kilku osobom, pojawia się kolejne pytanie. Kto otrzyma mieszkanie, komu przypadnie działka i jak rozliczyć różnice w wartości tego, co dostanie każda z tych osób? Służy temu dział spadku. W jego ramach można także rozliczyć wydatki, które spadkobiercy ponieśli na wspólny majątek, oraz przychody, które z niego uzyskali.",
+      description:
+        "Dział spadku krok po kroku: sąd czy umowa, spłaty i dopłaty, zniesienie współwłasności, rozliczenie nakładów i długów oraz opłaty sądowe."
+    },
+    %Post{
       slug: "stwierdzenie-nabycia-spadku",
       author: "michal-kurkierewicz",
+      updated: ~D[2026-12-04],
       service: "sprawy-spadkowe",
       also: ~w(zachowek),
       title: "Jak potwierdzić prawo do spadku? Stwierdzenie nabycia spadku krok po kroku",

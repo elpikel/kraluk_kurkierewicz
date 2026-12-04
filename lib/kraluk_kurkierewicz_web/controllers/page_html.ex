@@ -16,6 +16,10 @@ defmodule KralukKurkierewiczWeb.PageHTML do
   """
   attr :post, :map, required: true
 
+  def post_body(%{post: %{slug: "dzial-spadku"}} = assigns) do
+    dzial_spadku(assigns)
+  end
+
   def post_body(%{post: %{slug: "stwierdzenie-nabycia-spadku"}} = assigns) do
     stwierdzenie_nabycia_spadku(assigns)
   end
