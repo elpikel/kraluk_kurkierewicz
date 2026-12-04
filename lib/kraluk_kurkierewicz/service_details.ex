@@ -883,7 +883,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sluzebnosc-przesylu" => %{
-      updated: ~D[2026-11-23],
+      updated: ~D[2026-12-04],
       lead: "michal-kurkierewicz",
       sections: [
         {"Czym jest służebność przesyłu?",
@@ -900,6 +900,11 @@ defmodule KralukKurkierewicz.ServiceDetails do
               "wynagrodzenia za bezumowne korzystanie z nieruchomości — za przeszłość, w granicach przedawnienia."
             ]},
            "Wynagrodzenie nie przysługuje, jeżeli przedsiębiorca dysponuje umową, służebnością ustanowioną wcześniej, decyzją administracyjną zezwalającą na założenie i utrzymywanie urządzeń albo prawomocnym orzeczeniem stwierdzającym zasiedzenie. Takie decyzje wydawano także kilkadziesiąt lat temu i wiążą one kolejnych właścicieli, dlatego sprawę zaczyna się od ustalenia, na jakiej podstawie urządzenia znalazły się na działce."
+         ]},
+        {"Słup niskiego, średniego czy wysokiego napięcia — czy to ma znaczenie?",
+         [
+           "Dla samego prawa do wynagrodzenia — nie. Roszczenia przysługują właścicielowi zarówno wtedy, gdy na działce stoi pojedynczy słup niskiego napięcia (potocznie: słup elektryczny), jak i wtedy, gdy przebiega przez nią linia średniego lub wysokiego napięcia. Decyduje to, czy przedsiębiorca ma tytuł prawny do korzystania z gruntu.",
+           "Rodzaj linii wpływa natomiast na wysokość wynagrodzenia. Im wyższe napięcie, tym zwykle szerszy pas gruntu, w którym ograniczona jest zabudowa i sposób korzystania z działki. Znaczenie mają także przewody biegnące nad nieruchomością, nawet jeżeli sam słup stoi na sąsiednim gruncie. O ograniczeniach w zabudowie piszemy w artykule [Czy można przesunąć słup energetyczny na działce?](/blog/przesuniecie-slupa-energetycznego-na-dzialce)"
          ]},
         {"Co zmienił wyrok Trybunału Konstytucyjnego P 10/16?",
          [
@@ -975,6 +980,10 @@ defmodule KralukKurkierewicz.ServiceDetails do
          "Wynagrodzenia za bezumowne korzystanie można dochodzić za okres nieobjęty przedawnieniem — co do zasady sześć lat wstecz. Z żądaniem ustanowienia służebności nie warto zwlekać, ponieważ od 3 sierpnia 2008 r. biegnie termin jej zasiedzenia."},
         {"Czy można postawić słup na działce bez zgody właściciela?",
          "Przedsiębiorca potrzebuje tytułu prawnego: umowy, służebności albo decyzji administracyjnej ograniczającej sposób korzystania z nieruchomości. Urządzenia posadowione bez takiego tytułu uprawniają właściciela do żądania wynagrodzenia."},
+        {"Co zrobić, gdy słupy stoją na działce bez umowy?",
+         "Najpierw wystąpić do operatora sieci o wskazanie tytułu prawnego do korzystania z nieruchomości. Brak umowy z obecnym właścicielem nie przesądza sprawy, bo tytułem może być także umowa z poprzednim właścicielem, dawna decyzja administracyjna albo orzeczenie o zasiedzeniu. Jeżeli przedsiębiorca tytułu nie wykaże, właściciel może żądać ustanowienia służebności przesyłu za wynagrodzeniem oraz zapłaty za bezumowne korzystanie z gruntu."},
+        {"Czy za słup niskiego lub średniego napięcia też należy się wynagrodzenie?",
+         "Tak. Prawo do wynagrodzenia nie zależy od napięcia linii, tylko od tego, czy przedsiębiorca ma tytuł prawny do korzystania z działki. Rodzaj linii wpływa na wysokość wynagrodzenia, bo od niego zależy zakres ograniczeń w korzystaniu z gruntu."},
         {"Czy za gazociąg lub wodociąg na działce też należy się wynagrodzenie?",
          "Tak. Służebność przesyłu dotyczy wszystkich urządzeń służących do doprowadzania lub odprowadzania płynów, pary, gazu i energii elektrycznej, o ile należą do przedsiębiorcy."},
         {"Ile kosztuje sprawa sądowa o służebność przesyłu?",
