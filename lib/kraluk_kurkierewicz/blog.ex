@@ -18,7 +18,10 @@ defmodule KralukKurkierewicz.Blog.Post do
     :service,
     # Other service slugs whose pages should list this post (it answers a
     # question their readers have too). Add only genuinely on-topic pages.
-    also: []
+    also: [],
+    # `{question, answer}` pairs shown under the article and in its `FAQPage`
+    # JSON-LD - plain text only.
+    faq: []
   ]
 end
 
@@ -32,13 +35,41 @@ defmodule KralukKurkierewicz.Blog do
 
   To add a post: add a `%Post{}` entry below, create its body template, and add a
   matching clause to `post_body/1`. When you substantively change a published
-  post, set `updated:` to that day — it is shown under the title and used for
+  post, set `updated:` to that day - it is shown under the title and used for
   `dateModified` and the sitemap `lastmod`.
   """
 
   alias KralukKurkierewicz.Blog.Post
 
   @posts [
+    %Post{
+      slug: "pomiar-powierzchni-mieszkania-geodeta",
+      author: "milena-kraluk",
+      service: "zawyzony-metraz",
+      title: "Pomiar powierzchni mieszkania przez geodetę - kiedy go zlecić i co daje w sporze?",
+      meta_title: "Pomiar powierzchni mieszkania przez geodetę a spór o metraż",
+      date: ~D[2026-12-06],
+      date_display: "6 grudnia 2026",
+      category: "Spory z deweloperami",
+      excerpt:
+        "W sporze o zawyżony metraż wszystko zaczyna się od liczby: ile metrów kwadratowych mieszkanie ma naprawdę, jeżeli nie liczyć powierzchni pod stałymi ścianami działowymi. Na przykładzie wyroków sądów warszawskich pokazujemy, kiedy własny pomiar jest potrzebny, co w tych sprawach przesądziło o kwocie i jaką wartość ma taki dokument przed sądem.",
+      description:
+        "Pomiar powierzchni mieszkania przez geodetę: kiedy go zlecić, według jakiej normy i co w wyrokach sądów przesądziło o kwocie zwrotu od dewelopera."
+    },
+    %Post{
+      slug: "zwrot-za-metraz-przedawnienie",
+      author: "milena-kraluk",
+      service: "zawyzony-metraz",
+      title: "Kiedy przedawnia się roszczenie o zwrot za zawyżony metraż mieszkania?",
+      meta_title: "Zwrot za zawyżony metraż - kiedy przedawnia się roszczenie?",
+      date: ~D[2026-12-06],
+      date_display: "6 grudnia 2026",
+      category: "Spory z deweloperami",
+      excerpt:
+        "Mieszkanie kupione kilka lat temu nie musi oznaczać, że na zwrot za powierzchnię pod ściankami działowymi jest już za późno. Wyjaśniamy, ile lat ma nabywca na dochodzenie nadpłaconej części ceny, od kiedy liczy się termin i co przerywa jego bieg.",
+      description:
+        "Przedawnienie roszczenia o zwrot części ceny za zawyżony metraż: termin 6 lub 10 lat, od kiedy się go liczy i co przerywa bieg przedawnienia."
+    },
     %Post{
       slug: "dzial-spadku-jak-podzielic-majatek",
       author: "michal-kurkierewicz",
@@ -57,7 +88,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "stwierdzenie-nabycia-spadku",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-06],
       service: "sprawy-spadkowe",
       also: ~w(zachowek),
       title: "Jak potwierdzić prawo do spadku? Stwierdzenie nabycia spadku krok po kroku",
@@ -73,7 +104,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "zasiedzenie-sluzebnosci-przesylu-wyrok-tk",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-06],
       service: "sluzebnosc-przesylu",
       title: "Zasiedzenie służebności przesyłu po wyroku TK - co z przegranymi sprawami?",
       meta_title: "Zasiedzenie służebności przesyłu po wyroku TK P 10/16",
@@ -88,7 +119,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "przesuniecie-slupa-energetycznego-na-dzialce",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-06],
       service: "sluzebnosc-przesylu",
       also: ~w(nieruchomosci),
       title: "Czy można przesunąć słup energetyczny na działce? Słup a budowa domu",
@@ -104,7 +135,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "ile-za-slup-energetyczny-na-dzialce",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-06],
       service: "sluzebnosc-przesylu",
       title: "Ile można dostać za słup energetyczny na działce i za ile lat wstecz?",
       meta_title: "Ile za słup energetyczny na działce? Wynagrodzenie i terminy",
@@ -119,7 +150,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "slup-energetyczny-na-dzialce-odszkodowanie",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-06],
       service: "sluzebnosc-przesylu",
       also: ~w(nieruchomosci),
       title: "Słup energetyczny na działce - czy należy się odszkodowanie?",
@@ -130,7 +161,7 @@ defmodule KralukKurkierewicz.Blog do
       excerpt:
         "Na wielu prywatnych działkach od dziesięcioleci stoją słupy i biegną linie energetyczne, za które właściciele nigdy nie otrzymali zapłaty. Wyjaśniamy, jakie roszczenia przysługują właścicielowi i w jakich sytuacjach przedsiębiorca nie musi płacić.",
       description:
-        "Słup lub linia energetyczna na działce: kiedy właścicielowi należy się wynagrodzenie, a kiedy przedsiębiorca ma tytuł prawny i nie musi płacić."
+        "Słup lub linia energetyczna na działce: kiedy należy się wynagrodzenie, jakie kwoty zasądzały sądy i kiedy przedsiębiorca nie musi płacić."
     },
     %Post{
       slug: "kredyt-po-rozwodzie",
@@ -151,7 +182,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "upadlosc-konsumencka",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-06],
       service: "upadlosc-konsumencka",
       title: "Upadłość konsumencka - czy pozwala uwolnić się od długów?",
       meta_title: "Upadłość konsumencka - jak uwolnić się od długów?",
@@ -166,7 +197,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "wysokosc-alimentow-na-dziecko",
       author: "milena-kraluk",
-      updated: ~D[2026-12-02],
+      updated: ~D[2026-12-06],
       service: "alimenty",
       also: ~w(rozwod sprawy-rodzinne),
       title: "Ile wynoszą alimenty na dziecko i jak sąd ustala ich wysokość?",
@@ -177,13 +208,13 @@ defmodule KralukKurkierewicz.Blog do
       excerpt:
         "Ile alimentów można uzyskać na dziecko? Czy istnieje minimalna kwota alimentów? Co sąd bierze pod uwagę, ustalając wysokość świadczenia? Czy sąd bierze pod uwagę faktyczne zarobki rodziców, a może również czas, jaki każdy z rodziców poświęca na opiekę? To pytania, które często zadają nam Klienci przy okazji konsultacji w sprawie rozwodowej czy alimentacyjnej.",
       description:
-        "Od czego zależy wysokość alimentów? Dowiedz się, jak sąd ocenia potrzeby dziecka, możliwości rodziców i koszty utrzymania."
+        "Ile wynoszą alimenty na dziecko? Przykładowe wyliczenie kwoty, kryteria z art. 135 k.r.o., koszty utrzymania dziecka i opłaty sądowe."
     },
     %Post{
       slug: "zawyzony-metraz-scianki-dzialowe",
-      meta_title: "Zawyżony (zaniżony) metraż - zwrot za ścianki działowe",
+      meta_title: "Zawyżony metraż mieszkania - zwrot za ścianki działowe",
       author: "milena-kraluk",
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-06],
       service: "zawyzony-metraz",
       also: ~w(nieruchomosci prawa-konsumentow),
       title: "Zawyżony metraż przez ścianki działowe. Czy można odzyskać część ceny mieszkania?",
@@ -193,7 +224,21 @@ defmodule KralukKurkierewicz.Blog do
       excerpt:
         "Część deweloperów wliczała do powierzchni użytkowej lokalu powierzchnię zajętą przez ścianki działowe. Wyjaśniamy, jak do tego problemu podchodzą sądy, co zmieniła nowelizacja ustawy deweloperskiej i kiedy nabywca może domagać się zwrotu nadpłaconej części ceny.",
       description:
-        "Deweloper zaniżył metraż mieszkania? Kiedy można uzyskać zwrot części ceny za powierzchnię pod ściankami działowymi: wyroki sądów i norma PN-ISO 9836."
+        "Deweloper zaniżył metraż mieszkania? Kiedy można uzyskać zwrot części ceny za powierzchnię pod ściankami działowymi: wyroki sądów i norma PN-ISO 9836.",
+      faq: [
+        {"Czy deweloper mógł wliczyć ścianki działowe do powierzchni mieszkania?",
+         "To zależy od rodzaju ścian i treści umowy. Według normy PN-ISO 9836:2015-12 do powierzchni użytkowej wlicza się tylko powierzchnię pod lekkimi przepierzeniami, a nie pod stałymi ścianami działowymi. Przy umowach odsyłających do wersji normy z 1997 r. sądy badają, czy ściany były murowane i czy umowa jasno informowała o sposobie pomiaru."},
+        {"Ile można odzyskać za powierzchnię pod ściankami działowymi?",
+         "Nadpłata to różnica powierzchni pomnożona przez cenę metra kwadratowego z umowy, powiększona o odsetki. W wyrokach opisanych w artykule sądy zasądzały od ok. 11 tys. do ok. 26 tys. zł na nabywcę. Kwota zależy od metrażu ścian i ceny metra, dlatego w każdej sprawie jest inna."},
+        {"Czy zwrot należy się także za mieszkanie kupione kilka lat temu?",
+         "Tak, dopóki roszczenie nie jest przedawnione. Konsument ma co do zasady sześć lat, a termin kończy się ostatniego dnia roku kalendarzowego. Do roszczeń powstałych przed 9 lipca 2018 r. stosuje się termin dziesięcioletni."},
+        {"Czy nowe przepisy o powierzchni użytkowej obejmują moją umowę?",
+         "Tylko wtedy, gdy umowę zawarto od 13 lutego 2026 r. Art. 5a ustawy deweloperskiej nie działa wstecz. Umowy wcześniejsze ocenia się według ich treści, Polskiej Normy i przepisów o niedozwolonych postanowieniach umownych."},
+        {"Czy podpisanie aktu notarialnego bez zastrzeżeń zamyka drogę do zwrotu?",
+         "Nie przesądza o tym. Sąd Okręgowy w Warszawie w wyroku z 8 maja 2026 r. (V Ca 1440/25) wskazał, że zaakceptowanie przez konsumenta warunków umowy nie oznacza akceptacji ich niedozwolonego charakteru. Zarzut podpisania umowy przeniesienia własności bez zastrzeżeń nie pomógł też deweloperowi w sprawie IV Ca 1735/23."},
+        {"Od czego zacząć, gdy metraż nie zgadza się z umową?",
+         "Od zebrania dokumentów: umowy deweloperskiej, aktu przeniesienia własności, prospektu, rzutu lokalu i pomiaru powykonawczego. W opisanych wyrokach powierzchnia pod ścianami działowymi wynikała z dokumentów samego dewelopera; gdy jej w nich nie ma, potrzebny jest własny pomiar. Kolejnym krokiem jest wezwanie dewelopera do zapłaty, a jeżeli odmówi - pozew."}
+      ]
     }
   ]
 
@@ -214,7 +259,7 @@ defmodule KralukKurkierewicz.Blog do
 
   @doc """
   Posts shown on a service page, newest first: those written for `service` and
-  those that name it in `also:`. The list is curated by hand per post — a
+  those that name it in `also:`. The list is curated by hand per post - a
   related service alone does not make a post relevant.
   """
   def posts_for_service(service),

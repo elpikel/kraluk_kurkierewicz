@@ -16,6 +16,14 @@ defmodule KralukKurkierewiczWeb.PageHTML do
   """
   attr :post, :map, required: true
 
+  def post_body(%{post: %{slug: "zwrot-za-metraz-przedawnienie"}} = assigns) do
+    zwrot_za_metraz_przedawnienie(assigns)
+  end
+
+  def post_body(%{post: %{slug: "pomiar-powierzchni-mieszkania-geodeta"}} = assigns) do
+    pomiar_powierzchni_mieszkania_geodeta(assigns)
+  end
+
   def post_body(%{post: %{slug: "dzial-spadku-jak-podzielic-majatek"}} = assigns) do
     dzial_spadku_jak_podzielic_majatek(assigns)
   end
@@ -99,6 +107,74 @@ defmodule KralukKurkierewiczWeb.PageHTML do
         </span>
       </div>
     </aside>
+    """
+  end
+
+  @doc """
+  Table inside a post body (rulings, example calculations). `head` holds the
+  column headings; the inner block holds the `<tr>` rows. Scrolls sideways on
+  narrow screens instead of squeezing the columns.
+  """
+  attr :head, :list, required: true
+  attr :caption, :string, default: nil
+  attr :id, :string, default: nil
+  slot :inner_block, required: true
+
+  def post_table(assigns) do
+    ~H"""
+    <div class="my-6 overflow-x-auto rounded-[12px] border border-line bg-paper" id={@id}>
+      <table class="w-full min-w-[34rem] border-collapse text-left text-[.95rem] leading-[1.6] [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-brass-soft/40 [&_td]:px-4 [&_td]:py-3 [&_td]:align-top [&_tfoot_td]:border-t [&_tfoot_td]:border-brass/50 [&_tfoot_td]:font-semibold [&_tfoot_td]:text-ink">
+        <caption
+          :if={@caption}
+          class="caption-bottom border-t border-line px-4 py-3 text-left text-[.84rem] text-muted"
+        >
+          {@caption}
+        </caption>
+        <thead>
+          <tr>
+            <th
+              :for={heading <- @head}
+              class="px-4 py-3 text-[.8rem] font-semibold tracking-[.08em] text-brass-deep uppercase"
+              scope="col"
+            >
+              {heading}
+            </th>
+          </tr>
+        </thead>
+        <tbody>{render_slot(@inner_block)}</tbody>
+      </table>
+    </div>
+    """
+  end
+
+  @doc """
+  "Najczęstsze pytania" under a blog post. The same `{question, answer}` pairs
+  feed the post's `FAQPage` JSON-LD (`KralukKurkierewicz.Blog.Post` `:faq`).
+  """
+  attr :faq, :list, required: true
+
+  def post_faq(assigns) do
+    ~H"""
+    <section aria-labelledby="post-faq-title" class="mt-9 border-t border-line pt-8" id="faq">
+      <h2 class="mb-2 font-display text-[1.45rem] font-semibold text-ink" id="post-faq-title">
+        Najczęstsze pytania
+      </h2>
+      <details
+        :for={{{question, answer}, i} <- Enum.with_index(@faq)}
+        class="group border-b border-line"
+        id={"faq-#{i}"}
+        open={i == 0}
+      >
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-[1.2rem] leading-snug font-semibold text-ink transition-colors hover:text-brass-deep [&::-webkit-details-marker]:hidden">
+          {question}
+          <.icon
+            name="hero-chevron-down"
+            class="size-5 flex-none text-brass-deep transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+          />
+        </summary>
+        <p class="m-0 max-w-none pr-12 pb-5 leading-[1.75] text-muted max-sm:pr-0">{answer}</p>
+      </details>
+    </section>
     """
   end
 
@@ -390,9 +466,11 @@ defmodule KralukKurkierewiczWeb.PageHTML do
   end
 
   @doc """
-  Overpayment calculator for the "zawyżony metraż" page: (contract area − real
-  area) × price per m². Behaviour lives in `assets/js/app.js` (`#metraz-calc`);
-  the result shown before any input matches the default example values.
+  Overpayment calculator for the "zawyżony metraż" page: (contract area - real
+  area) x price per m². Behaviour lives in `assets/js/app.js` (`#metraz-calc`);
+  the default example values are the figures from the IV Ca 1735/23 judgment
+  (2.64 m² under partition walls x 8 249,75 zł = 21 779,34 zł), and the result shown
+  before any input matches them.
   """
   def overpayment_calculator(assigns) do
     ~H"""
@@ -421,7 +499,7 @@ defmodule KralukKurkierewiczWeb.PageHTML do
             inputmode="decimal"
             name="real"
             type="text"
-            value="52,88"
+            value="53,17"
           />
         </label>
         <label class="flex flex-col justify-end gap-1 text-[.88rem] leading-snug font-semibold text-ink">
@@ -432,7 +510,7 @@ defmodule KralukKurkierewiczWeb.PageHTML do
             inputmode="decimal"
             name="price"
             type="text"
-            value="7 433"
+            value="8 249,75"
           />
         </label>
       </div>
@@ -441,7 +519,7 @@ defmodule KralukKurkierewiczWeb.PageHTML do
         class="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-brass/40 pt-4"
       >
         <span class="text-[.95rem] text-copy">
-          Różnica powierzchni: <strong class="tabular-nums" id="metraz-calc-diff">2,93 m²</strong>
+          Różnica powierzchni: <strong class="tabular-nums" id="metraz-calc-diff">2,64 m²</strong>
         </span>
         <span class="text-[.95rem] text-copy">
           Szacowana nadpłata:
@@ -449,12 +527,12 @@ defmodule KralukKurkierewiczWeb.PageHTML do
             class="ml-1 font-display text-[1.9rem] leading-none font-semibold text-ink tabular-nums"
             id="metraz-calc-result"
           >
-            21 778,69 zł
+            21 779,34 zł
           </strong>
         </span>
       </div>
       <p class="mt-2! text-[.82rem]! text-muted" id="metraz-calc-note">
-        Przykładowe dane — wpisz wartości ze swojej umowy i pomiaru.
+        Przykładowe dane z wyroku IV Ca 1735/23 (2,64 m² pod ścianami działowymi) - wpisz wartości ze swojej umowy i pomiaru.
       </p>
     </form>
     """

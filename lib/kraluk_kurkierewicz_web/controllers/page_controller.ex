@@ -20,10 +20,10 @@ defmodule KralukKurkierewiczWeb.PageController do
   def blog(conn, _params) do
     conn
     |> assign(:active_nav, "blog")
-    |> assign(:page_title, "Blog — Kraluk Kurkierewicz")
+    |> assign(:page_title, "Blog prawny - adwokaci Gdańsk | Kraluk Kurkierewicz")
     |> assign(
       :meta_description,
-      "Blog kancelarii Kraluk Kurkierewicz — orzecznictwo i zmiany w przepisach: spory z deweloperami, prawo cywilne, rodzinne i gospodarcze."
+      "Blog kancelarii Kraluk Kurkierewicz - orzecznictwo i zmiany w przepisach: spory z deweloperami, prawo cywilne, rodzinne i gospodarcze."
     )
     |> assign(:json_ld, [StructuredData.breadcrumbs([{"Blog", "/blog"}])])
     |> render(:blog, posts: Blog.list_posts())
@@ -47,10 +47,13 @@ defmodule KralukKurkierewiczWeb.PageController do
           author: Team.get!(post.author).name,
           section: post.category
         })
-        |> assign(:json_ld, [
-          StructuredData.article(post),
-          StructuredData.breadcrumbs([{"Blog", "/blog"}, {post.title, "/blog/#{post.slug}"}])
-        ])
+        |> assign(
+          :json_ld,
+          [
+            StructuredData.article(post),
+            StructuredData.breadcrumbs([{"Blog", "/blog"}, {post.title, "/blog/#{post.slug}"}])
+          ] ++ post_faq_page(post)
+        )
         |> render(:blog_post,
           post: post,
           author: Team.get!(post.author),
@@ -95,6 +98,10 @@ defmodule KralukKurkierewiczWeb.PageController do
     end
   end
 
+  # A post's FAQ is optional; the `FAQPage` node exists only when it is shown.
+  defp post_faq_page(%{faq: []}), do: []
+  defp post_faq_page(post), do: [StructuredData.faq_page(post.faq, "/blog/#{post.slug}")]
+
   def team_member(conn, %{"slug" => slug}) do
     case Enum.find(Team.list(), &(&1.slug == slug)) do
       nil ->
@@ -103,10 +110,10 @@ defmodule KralukKurkierewiczWeb.PageController do
       member ->
         conn
         |> assign(:active_nav, "zespol")
-        |> assign(:page_title, "#{member.display_name} — adwokat Gdańsk | Kraluk Kurkierewicz")
+        |> assign(:page_title, "#{member.display_name} - adwokat Gdańsk | Kraluk Kurkierewicz")
         |> assign(
           :meta_description,
-          "#{member.display_name} — adwokat i partner w Kancelarii Kraluk Kurkierewicz w Gdańsku. Członek Pomorskiej Izby Adwokackiej, ponad 10 lat doświadczenia."
+          "#{member.display_name} - adwokat i partner w Kancelarii Kraluk Kurkierewicz w Gdańsku. Członek Pomorskiej Izby Adwokackiej, ponad 10 lat doświadczenia."
         )
         |> assign(:canonical_path, "/zespol/#{member.slug}")
         |> assign(:json_ld, [
@@ -132,13 +139,13 @@ defmodule KralukKurkierewiczWeb.PageController do
   # Google cuts titles at roughly 60 characters (and Bing flags those over 70), so the
   # brand suffix is dropped when it would not fit.
   defp branded_title(title) do
-    branded = title <> " — Kraluk Kurkierewicz"
+    branded = title <> " - Kraluk Kurkierewicz"
     if String.length(branded) <= 60, do: branded, else: title
   end
 
   def privacy(conn, _params) do
     conn
-    |> assign(:page_title, "Polityka prywatności — Kraluk Kurkierewicz")
+    |> assign(:page_title, "Polityka prywatności - Kraluk Kurkierewicz")
     |> assign(
       :meta_description,
       "Polityka prywatności oraz informacje o przetwarzaniu danych osobowych w kancelarii Kraluk Kurkierewicz Adwokacka Spółka Partnerska w Gdańsku."
@@ -179,7 +186,7 @@ defmodule KralukKurkierewiczWeb.PageController do
     |> send_resp(200, xml)
   end
 
-  # https://llmstxt.org — Markdown summary of the firm for LLM-based search/assistants.
+  # https://llmstxt.org - Markdown summary of the firm for LLM-based search/assistants.
   # Firm facts mirror the home page and StructuredData; blog links come from Blog.
   def llms_txt(conn, _params) do
     base = KralukKurkierewiczWeb.Endpoint.url()
@@ -227,8 +234,8 @@ defmodule KralukKurkierewiczWeb.PageController do
 
     ## Zespół
 
-    - adw. Milena Kraluk — Partner, adwokat
-    - adw. Michał Kurkierewicz — Partner, adwokat
+    - adw. Milena Kraluk - Partner, adwokat
+    - adw. Michał Kurkierewicz - Partner, adwokat
 
     Absolwenci Wydziału Prawa i Administracji Uniwersytetu Gdańskiego, członkowie Pomorskiej Izby Adwokackiej w Gdańsku, z ponad 10-letnim doświadczeniem zawodowym.
 

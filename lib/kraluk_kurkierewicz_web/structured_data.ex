@@ -7,7 +7,7 @@ defmodule KralukKurkierewiczWeb.StructuredData do
   the controller via the `:json_ld` assign (`faq_page/0`, `breadcrumbs/1`,
   `article/1`).
 
-  Everything described here must also be visible on the page — keep the firm
+  Everything described here must also be visible on the page - keep the firm
   details in sync with the contact section of `home.html.heex`, and the FAQ
   entries below are rendered verbatim in the home page FAQ section.
   """
@@ -33,15 +33,15 @@ defmodule KralukKurkierewiczWeb.StructuredData do
     {"Jak umówić konsultację z adwokatem?",
      "Zadzwoń pod numer 698 359 581 lub 793 102 489, napisz na kontakt@kkadwokat.pl albo skorzystaj z formularza kontaktowego. Spotykamy się w kancelarii przy ul. Strzeleckiej 7B w Gdańsku."},
     {"Czy można skorzystać z porady prawnej online?",
-     "Tak. Prowadzimy e-porady przez telefon lub wideo — zadzwoń albo napisz, a ustalimy dogodny termin rozmowy."},
+     "Tak. Prowadzimy e-porady przez telefon lub wideo - zadzwoń albo napisz, a ustalimy dogodny termin rozmowy."},
     {"Ile kosztuje prowadzenie sprawy?",
-     "Koszt zależy od rodzaju i stopnia złożoności sprawy. Każdą współpracę rozpoczynamy od oceny sprawy — przed podjęciem działań przedstawiamy rekomendowany sposób działania, przewidywany czas trwania oraz koszty."},
+     "Koszt zależy od rodzaju i stopnia złożoności sprawy. Każdą współpracę rozpoczynamy od oceny sprawy - przed podjęciem działań przedstawiamy rekomendowany sposób działania, przewidywany czas trwania oraz koszty."},
     {"Jakimi sprawami zajmuje się kancelaria?",
      "Pomagamy osobom prywatnym w sprawach cywilnych, rodzinnych, spadkowych, odszkodowawczych, konsumenckich, w sporach z deweloperami i w upadłości konsumenckiej. Przedsiębiorcom zapewniamy bieżącą obsługę prawną, przygotowanie umów, windykację należności, reprezentację w sporach gospodarczych oraz wsparcie w zakresie RODO i nowych technologii."},
     {"Czy prowadzicie sprawy poza Gdańskiem?",
      "Tak. Kancelaria ma siedzibę w Gdańsku. " <> @area_sentence},
     {"Kto prowadzi sprawy w kancelarii?",
-     "Kancelarię tworzą adwokat Milena Kraluk i adwokat Michał Kurkierewicz — absolwenci Wydziału Prawa i Administracji Uniwersytetu Gdańskiego, członkowie Pomorskiej Izby Adwokackiej w Gdańsku, z ponad 10-letnim doświadczeniem zawodowym."},
+     "Kancelarię tworzą adwokat Milena Kraluk i adwokat Michał Kurkierewicz - absolwenci Wydziału Prawa i Administracji Uniwersytetu Gdańskiego, członkowie Pomorskiej Izby Adwokackiej w Gdańsku, z ponad 10-letnim doświadczeniem zawodowym."},
     {"W jakich godzinach pracuje kancelaria?",
      "Kancelaria pracuje od poniedziałku do piątku w godzinach 9:00-17:00."}
   ]
@@ -137,7 +137,7 @@ defmodule KralukKurkierewiczWeb.StructuredData do
           "@type" => "WebSite",
           "@id" => base <> "/#website",
           "url" => base <> "/",
-          "name" => "Kraluk Kurkierewicz — Kancelaria Adwokacka Gdańsk",
+          "name" => "Kraluk Kurkierewicz - Kancelaria Adwokacka Gdańsk",
           "inLanguage" => "pl-PL",
           "publisher" => %{"@id" => org_id()}
         }

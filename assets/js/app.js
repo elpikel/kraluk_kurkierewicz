@@ -135,7 +135,7 @@ document.querySelectorAll("[role=alert][data-flash]").forEach((el) => {
   }
 
   // Overpayment calculator on /uslugi/zawyzony-metraz:
-  // (contract area - real area) x price per m2. Accepts "55,81" and "7 433".
+  // (contract area - real area) x price per m2. Accepts "55,81" and "8 249,75".
   const calc = document.getElementById("metraz-calc");
   if (calc) {
     const parse = (id) =>
@@ -158,14 +158,14 @@ document.querySelectorAll("[role=alert][data-flash]").forEach((el) => {
       const valid = [contract, real, price].every((v) => Number.isFinite(v) && v > 0);
 
       if (!valid) {
-        diffEl.textContent = "—";
-        resultEl.textContent = "—";
+        diffEl.textContent = "-";
+        resultEl.textContent = "-";
         noteEl.textContent = "Uzupełnij wszystkie trzy pola liczbami większymi od zera.";
       } else if (real >= contract) {
         diffEl.textContent = "0,00 m²";
         resultEl.textContent = "0,00 zł";
         noteEl.textContent =
-          "Powierzchnia bez ścianek nie jest mniejsza niż powierzchnia rozliczona przez dewelopera — brak nadpłaty.";
+          "Powierzchnia bez ścianek nie jest mniejsza niż powierzchnia rozliczona przez dewelopera - brak nadpłaty.";
       } else {
         const diff = contract - real;
         diffEl.textContent = `${num(diff)} m²`;

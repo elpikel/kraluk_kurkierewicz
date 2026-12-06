@@ -10,7 +10,7 @@ defmodule KralukKurkierewicz.ContactEmail do
 
   # Verified Brevo sender the message is sent *from*. Must be a domain/address
   # verified in the Brevo account (BREVO_API_KEY).
-  @from {"Kraluk Kurkierewicz — formularz", "hello@kkadwokat.pl"}
+  @from {"Kraluk Kurkierewicz - formularz", "hello@kkadwokat.pl"}
 
   # Kancelaria inbox the contact messages land in.
   @recipient {"Kraluk Kurkierewicz", "kontakt@kkadwokat.pl"}
@@ -25,7 +25,7 @@ defmodule KralukKurkierewicz.ContactEmail do
       |> to(@recipient)
       |> from(@from)
       |> reply_to(reply_to_address(contact, name))
-      |> subject("Nowa wiadomość z formularza — #{name}")
+      |> subject("Nowa wiadomość z formularza - #{name}")
       |> text_body(text_body(name, contact, message))
       |> html_body(html_body(name, contact, message))
 

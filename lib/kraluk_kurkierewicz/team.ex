@@ -1,6 +1,6 @@
 defmodule KralukKurkierewicz.Team do
   @moduledoc """
-  The firm's partners — single source for blog bylines, author bios and the
+  The firm's partners - single source for blog bylines, author bios and the
   `Person` JSON-LD. Bio facts mirror the "Zespół" section of the home page.
   """
 
@@ -8,7 +8,7 @@ defmodule KralukKurkierewicz.Team do
     "milena-kraluk" => %{
       slug: "milena-kraluk",
       name: "Milena Kraluk",
-      # Instrumental case ("wraz z adw. …").
+      # Instrumental case ("wraz z adw. ...").
       name_instrumental: "Mileną Kraluk",
       # `KralukKurkierewicz.Services` slugs listed on the profile ("Prowadzone sprawy").
       # Every service is listed for at least one partner and must agree with
@@ -22,7 +22,7 @@ defmodule KralukKurkierewicz.Team do
       role: "Partner, adwokat",
       image: "/images/milena-kraluk.webp",
       # Date of the last change to this partner's page (sitemap `lastmod`).
-      updated: ~D[2026-11-24],
+      updated: ~D[2026-12-06],
       # Profile URLs for JSON-LD `sameAs`, e.g. the rejestradwokatow.pl entry.
       same_as: ["https://rejestradwokatow.pl/adwokat/kraluk-milena-83554"],
       bio:
@@ -31,7 +31,7 @@ defmodule KralukKurkierewicz.Team do
     "michal-kurkierewicz" => %{
       slug: "michal-kurkierewicz",
       name: "Michał Kurkierewicz",
-      # Instrumental case ("wraz z adw. …").
+      # Instrumental case ("wraz z adw. ...").
       name_instrumental: "Michałem Kurkierewiczem",
       # See the note on the other partner's `services`.
       services:
@@ -43,7 +43,7 @@ defmodule KralukKurkierewicz.Team do
       role: "Partner, adwokat",
       image: "/images/michal-kurkierewicz.webp",
       # Date of the last change to this partner's page (sitemap `lastmod`).
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-06],
       # Profile URLs for JSON-LD `sameAs`, e.g. the rejestradwokatow.pl entry.
       same_as: ["https://rejestradwokatow.pl/adwokat/kurkierewicz-micha-81186"],
       bio:

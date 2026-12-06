@@ -95,6 +95,43 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       assert article["datePublished"] == Date.to_iso8601(post.date)
     end
 
+    test "a post with an FAQ shows it and has a matching FAQPage", %{conn: conn} do
+      post = Blog.get_post("zawyzony-metraz-scianki-dzialowe")
+      html = conn |> get(~p"/blog/#{post.slug}") |> html_response(200)
+
+      assert length(post.faq) >= 5
+      assert html =~ ~s(id="tabela-wyrokow")
+      assert html =~ ~s(href="/uslugi/zawyzony-metraz#metraz-calc")
+
+      faq = html |> json_ld_graph() |> Enum.find(&(&1["@type"] == "FAQPage"))
+      assert Enum.map(faq["mainEntity"], & &1["name"]) == Enum.map(post.faq, &elem(&1, 0))
+
+      for {question, _answer} <- post.faq do
+        assert html =~ question |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string()
+      end
+    end
+
+    test "a post without an FAQ has no FAQPage", %{conn: conn} do
+      graph = conn |> get(~p"/blog/upadlosc-konsumencka") |> html_response(200) |> json_ld_graph()
+      refute "FAQPage" in types(graph)
+    end
+
+    test "the metraż posts link to each other and are the related posts", %{conn: conn} do
+      slugs = ~w(zawyzony-metraz-scianki-dzialowe zwrot-za-metraz-przedawnienie
+                 pomiar-powierzchni-mieszkania-geodeta)
+
+      for slug <- slugs do
+        html = conn |> get(~p"/blog/#{slug}") |> html_response(200)
+        [_, body] = Regex.run(~r{<article.*?</article>}s, html) |> then(&[nil, hd(&1)])
+
+        for other <- slugs -- [slug] do
+          assert body =~ ~s(href="/blog/#{other}"), "#{slug} does not link to #{other}"
+        end
+
+        assert Enum.all?(Blog.related(Blog.get_post(slug)), &(&1.service == "zawyzony-metraz"))
+      end
+    end
+
     test "every post has a known author, an existing service page and ISAP links", %{conn: conn} do
       for post <- Blog.list_posts() do
         assert KralukKurkierewicz.Team.get!(post.author)
@@ -483,7 +520,9 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       assert body.host == "kkadwokat.pl"
       assert "https://kkadwokat.pl/uslugi/rozwod" in body.urlList
       assert "https://kkadwokat.pl" in body.urlList
-      refute "https://kkadwokat.pl/polityka-prywatnosci" in body.urlList
+
+      recent = KralukKurkierewicz.IndexNow.payload(~D[2026-12-05], "https://kkadwokat.pl")
+      refute "https://kkadwokat.pl/blog/kredyt-po-rozwodzie" in recent.urlList
       assert KralukKurkierewicz.IndexNow.payload(~D[2100-01-01]) == nil
     end
   end

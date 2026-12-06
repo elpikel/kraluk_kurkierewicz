@@ -233,3 +233,9 @@ W `%Post{}` w `blog.ex` ustaw również:
 - `updated:` — dodaj (np. `~D[2026-12-01]`) dopiero przy merytorycznej zmianie opublikowanego wpisu. Data pokaże się jako „Zaktualizowano: …” i trafi do `dateModified` oraz sitemapy.
 
 W ramce „Podstawa prawna” linkuj akty do ISAP komponentem `<.isap act={:kro} />` (tekst = pełna nazwa aktu) albo `<.isap act={:kc}>Kodeks cywilny</.isap>`. Dostępne klucze i identyfikatory ISAP są w `@acts` w `services.ex`. Nowy akt dodasz tam, podając jego ID `WDU…` z isap.sejm.gov.pl.
+
+## FAQ i tabele we wpisie
+
+- `faq:` w `%Post{}` — lista par `{"Pytanie?", "Odpowiedź."}` (sam tekst, bez HTML). Pod artykułem pojawi się sekcja „Najczęstsze pytania”, a te same pary trafią do JSON-LD `FAQPage`. Pytania formułuj tak, jak wpisuje się je w wyszukiwarkę, i nie powielaj FAQ ze strony usługi.
+- Tabela w treści (wyroki, przykładowe wyliczenia) — komponent `<.post_table head={["Sąd", "Sygnatura", "Kwota"]} caption="…">` z wierszami `<tr><td>…</td></tr>` w środku. Przykład: `zawyzony_metraz_scianki_dzialowe.html.heex`.
+- Kalkulator nadpłaty na stronie usługi ma kotwicę: `~p"/uslugi/zawyzony-metraz#metraz-calc"`.

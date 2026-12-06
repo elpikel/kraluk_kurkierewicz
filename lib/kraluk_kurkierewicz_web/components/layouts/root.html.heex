@@ -14,13 +14,13 @@
           "Kraluk Kurkierewicz - kancelaria adwokacka w Gdańsku. Sprawy cywilne, rodzinne, spadkowe, odszkodowania oraz obsługa prawna firm."
       }
     />
-    <.live_title default="Kraluk Kurkierewicz — Kancelaria Adwokacka Gdańsk">
+    <.live_title default="Kraluk Kurkierewicz - Kancelaria Adwokacka Gdańsk">
       {assigns[:page_title]}
     </.live_title>
     <% canonical_url =
       KralukKurkierewiczWeb.Endpoint.url() <> (assigns[:canonical_path] || @conn.request_path) %>
     <% social_image = KralukKurkierewiczWeb.Endpoint.url() <> "/images/og-image.png" %>
-    <% social_title = assigns[:page_title] || "Kraluk Kurkierewicz — Kancelaria Adwokacka Gdańsk" %>
+    <% social_title = assigns[:page_title] || "Kraluk Kurkierewicz - Kancelaria Adwokacka Gdańsk" %>
     <% social_description =
       assigns[:meta_description] ||
         "Kancelaria adwokacka w Gdańsku. Sprawy cywilne, rodzinne, spadkowe, odszkodowania oraz obsługa prawna firm." %>

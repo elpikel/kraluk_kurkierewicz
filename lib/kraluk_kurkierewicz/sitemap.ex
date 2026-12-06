@@ -3,7 +3,7 @@ defmodule KralukKurkierewicz.Sitemap do
   Every public page with its sitemap priority and `lastmod`.
 
   Each `lastmod` is a date stored next to that page's content (`Services.updated/1`,
-  `ServiceDetails`, `Team`, `Blog`) — never the deploy date. Bump it when
+  `ServiceDetails`, `Team`, `Blog`) - never the deploy date. Bump it when
   the page copy changes so the signal stays trustworthy to crawlers; IndexNow
   (`KralukKurkierewicz.IndexNow`) resubmits pages by the same dates.
   """
@@ -22,10 +22,10 @@ defmodule KralukKurkierewicz.Sitemap do
 
     # The blog index changes whenever a post is added or updated, or when its
     # own copy changes (the date below).
-    blog = Enum.max([~D[2026-11-24] | Enum.map(posts, &elem(&1, 2))], Date)
+    blog = Enum.max([~D[2026-12-06] | Enum.map(posts, &elem(&1, 2))], Date)
 
-    [{"/", "1.0", ~D[2026-11-24]}, {"/blog", "0.7", blog}] ++
+    [{"/", "1.0", ~D[2026-12-06]}, {"/blog", "0.7", blog}] ++
       services ++
-      team ++ posts ++ [{"/polityka-prywatnosci", "0.5", ~D[2026-09-23]}]
+      team ++ posts ++ [{"/polityka-prywatnosci", "0.5", ~D[2026-12-06]}]
   end
 end
