@@ -273,9 +273,9 @@ defmodule KralukKurkierewicz.Services do
         "Dochodzenie zwrotu części ceny, gdy rzeczywista powierzchnia lokalu jest mniejsza niż wskazana w umowie.",
       name: "Zawyżony metraż mieszkania",
       title: "Zawyżony metraż mieszkania - adwokat w Gdańsku",
-      meta_title: "Zaniżony metraż mieszkania - adwokat, zwrot od dewelopera",
+      meta_title: "Zawyżony metraż mieszkania Gdańsk - zwrot od dewelopera",
       description:
-        "Deweloper zaniżył metraż albo wliczył ścianki działowe do powierzchni? Dochodzimy zwrotu części ceny w całej Polsce, także w Warszawie. Adwokaci z Gdańska.",
+        "Deweloper wliczył ścianki działowe do metrażu? Odzyskujemy nadpłatę za zawyżony metraż. Kancelaria w Gdańsku, sprawy w całej Polsce. Kalkulator nadpłaty.",
       lead:
         "Jeżeli rzeczywista powierzchnia mieszkania jest mniejsza niż ta, za którą zapłaciłeś, przeanalizujemy umowę i ocenimy, czy możesz odzyskać od dewelopera część ceny.",
       intro: [
