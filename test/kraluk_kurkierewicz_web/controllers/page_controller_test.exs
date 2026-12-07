@@ -278,8 +278,19 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       assert conn |> get("/zespol/nikt") |> response(404)
     end
 
-    test "the removed price list redirects home and no page shows lawyer fees", %{conn: conn} do
-      assert conn |> get("/cennik") |> redirected_to(301) == "/"
+    test "the old address of a renamed post redirects to its new one", %{conn: conn} do
+      assert conn |> get("/blog/dzial-spadku") |> redirected_to(301) ==
+               "/blog/dzial-spadku-jak-podzielic-majatek"
+    end
+
+    test "every sitemap entry responds 200", %{conn: conn} do
+      for {path, _priority, _date} <- KralukKurkierewicz.Sitemap.entries() do
+        assert conn |> get(path) |> html_response(200), path
+      end
+    end
+
+    test "the removed price list is gone and no page shows lawyer fees", %{conn: conn} do
+      assert conn |> get("/cennik") |> response(410)
 
       for {path, _priority, _date} <- KralukKurkierewicz.Sitemap.entries() do
         html = conn |> get(path) |> html_response(200)

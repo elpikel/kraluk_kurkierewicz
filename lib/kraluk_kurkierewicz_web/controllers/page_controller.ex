@@ -29,6 +29,16 @@ defmodule KralukKurkierewiczWeb.PageController do
     |> render(:blog, posts: Blog.list_posts())
   end
 
+  # Old slugs of renamed posts, so links and search results pointing at them
+  # keep working. Add an entry whenever a post's slug changes.
+  @renamed_posts %{
+    "dzial-spadku" => "dzial-spadku-jak-podzielic-majatek"
+  }
+
+  def blog_post(conn, %{"slug" => slug}) when is_map_key(@renamed_posts, slug) do
+    conn |> put_status(:moved_permanently) |> redirect(to: ~p"/blog/#{@renamed_posts[slug]}")
+  end
+
   def blog_post(conn, %{"slug" => slug}) do
     case Blog.get_post(slug) do
       nil ->
@@ -131,9 +141,13 @@ defmodule KralukKurkierewiczWeb.PageController do
     end
   end
 
-  # The price list was removed; its old address keeps working for existing links.
+  # The price list was removed for good: 410 tells search engines to drop it from
+  # the index (a redirect to the home page would be reported as a soft 404).
   def pricing(conn, _params) do
-    conn |> put_status(:moved_permanently) |> redirect(to: ~p"/")
+    conn
+    |> put_status(:gone)
+    |> put_view(html: KralukKurkierewiczWeb.ErrorHTML)
+    |> render(:"410")
   end
 
   # Google cuts titles at roughly 60 characters (and Bing flags those over 70), so the
