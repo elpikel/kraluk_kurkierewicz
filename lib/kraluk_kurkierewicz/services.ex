@@ -272,8 +272,8 @@ defmodule KralukKurkierewicz.Services do
       home_text:
         "Dochodzenie zwrotu części ceny, gdy rzeczywista powierzchnia lokalu jest mniejsza niż wskazana w umowie.",
       name: "Zawyżony metraż mieszkania",
-      title: "Zawyżony metraż mieszkania - adwokat w Gdańsku",
-      meta_title: "Zawyżony metraż mieszkania Gdańsk - zwrot od dewelopera",
+      title: "Odszkodowanie za zawyżony metraż - adwokat w Gdańsku",
+      meta_title: "Odszkodowanie za zawyżony metraż - adwokat Gdańsk",
       description:
         "Deweloper wliczył ścianki działowe do metrażu? Odzyskujemy nadpłatę za zawyżony metraż. Kancelaria w Gdańsku, sprawy w całej Polsce. Kalkulator nadpłaty.",
       lead:
@@ -1642,7 +1642,7 @@ defmodule KralukKurkierewicz.Services do
 
   # Date of the last change to the pages without extended content (first
   # published 2026-11-22); bump it only when their text really changes.
-  @published ~D[2026-12-06]
+  @published ~D[2026-11-23]
 
   @doc """
   Date of the last real content change of a service page (sitemap `lastmod`).

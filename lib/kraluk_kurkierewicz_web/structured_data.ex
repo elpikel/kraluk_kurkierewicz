@@ -27,7 +27,10 @@ defmodule KralukKurkierewiczWeb.StructuredData do
 
   # Profiles describing the firm elsewhere: Google Business Profile, bar registry, etc.
   # Empty entries are simply omitted from the JSON-LD.
-  @firm_same_as []
+  @firm_same_as [
+    # Google Business Profile (stable CID link to the Maps listing).
+    "https://www.google.com/maps?cid=17202855762343457149"
+  ]
 
   @faq [
     {"Jak umówić konsultację z adwokatem?",

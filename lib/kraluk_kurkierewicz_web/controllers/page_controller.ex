@@ -177,7 +177,8 @@ defmodule KralukKurkierewiczWeb.PageController do
 
     entries =
       Enum.map_join(KralukKurkierewicz.Sitemap.entries(), "\n", fn {path, priority, lastmod} ->
-        loc = base <> String.trim_trailing(path, "/")
+        # The root keeps its slash so the sitemap URL matches the canonical `https://host/`.
+        loc = if path == "/", do: base <> "/", else: base <> String.trim_trailing(path, "/")
 
         """
           <url>

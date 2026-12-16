@@ -23,7 +23,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
 
   @details %{
     "zawyzony-metraz" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-16],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Jak mierzy się powierzchnię użytkową mieszkania?",
@@ -102,7 +102,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "rozwod" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Kiedy sąd orzeknie rozwód?",
@@ -181,7 +181,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-rodzinne" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Co obejmuje władza rodzicielska i komu przysługuje po rozstaniu?",
@@ -269,7 +269,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "alimenty" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "milena-kraluk",
       sections: [
         {"Ile wynoszą alimenty na dziecko i od czego zależą?",
@@ -362,7 +362,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "zachowek" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Komu przysługuje zachowek?",
@@ -468,7 +468,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "podzial-majatku" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "milena-kraluk",
       sections: [
         {"Podział majątku u notariusza czy w sądzie?",
@@ -523,7 +523,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "upadlosc-konsumencka" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak krok po kroku przebiega upadłość konsumencka?",
@@ -593,7 +593,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "odszkodowania" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "milena-kraluk",
       sections: [
         {"Co obejmuje odszkodowanie, a co zadośćuczynienie i renta?",
@@ -659,7 +659,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-spadkowe" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-04],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Kto dziedziczy z testamentu, a kto bez testamentu?",
@@ -732,7 +732,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "nieruchomosci" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-04],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Jak znieść współwłasność nieruchomości?",
@@ -805,7 +805,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-o-zaplate" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "milena-kraluk",
       sections: [
         {"Co zrobić, zanim sprawa trafi do sądu?",
@@ -883,7 +883,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sluzebnosc-przesylu" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-04],
       lead: "michal-kurkierewicz",
       sections: [
         {"Czym jest służebność przesyłu?",
@@ -995,7 +995,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "prawa-konsumentow" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-02],
       lead: "milena-kraluk",
       sections: [
         {"Reklamacja czy gwarancja - z czego skorzystać?",
@@ -1037,7 +1037,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "prawo-karne" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "milena-kraluk",
       sections: [
         {"Kim jest pokrzywdzony i jakie ma prawa w śledztwie?",
@@ -1079,7 +1079,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "obsluga-przedsiebiorcow" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Co obejmuje stała obsługa prawna firmy?",
@@ -1129,7 +1129,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "zakladanie-spolek" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jaką formę prawną wybrać?",
@@ -1181,7 +1181,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "umowy" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Co powinna zawierać dobra umowa?",
@@ -1233,7 +1233,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "egzekucja-wierzytelnosci" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak krok po kroku odzyskać należność od kontrahenta?",
@@ -1275,7 +1275,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "restrukturyzacja" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jakie są rodzaje postępowań restrukturyzacyjnych?",
@@ -1321,7 +1321,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "obsluga-korporacyjna" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jakie obowiązki ma spółka z o.o. w ciągu roku?",
@@ -1363,7 +1363,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "nowe-technologie" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak AI Act dzieli systemy sztucznej inteligencji?",
@@ -1412,7 +1412,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sukcesja-firm" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Od czego zacząć planowanie sukcesji?",
@@ -1451,7 +1451,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "prawo-medyczne" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-30],
       lead: "milena-kraluk",
       sections: [
         {"Jak zarejestrować gabinet lub podmiot leczniczy?",
@@ -1492,7 +1492,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "spory-gospodarcze" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak przygotować się do sporu z kontrahentem?",
@@ -1533,7 +1533,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "rodo" => %{
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-11-23],
       lead: "michal-kurkierewicz",
       sections: [
         {"Co obejmuje audyt RODO?",

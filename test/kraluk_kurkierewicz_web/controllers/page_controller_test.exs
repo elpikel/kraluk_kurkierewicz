@@ -218,6 +218,7 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       end
 
       assert "województwo pomorskie" in names
+      assert firm["sameAs"] == ["https://www.google.com/maps?cid=17202855762343457149"]
 
       milena = Enum.find(graph, &(&1["@id"] =~ "#milena-kraluk"))
       assert milena["sameAs"] == ["https://rejestradwokatow.pl/adwokat/kraluk-milena-83554"]
@@ -428,6 +429,16 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
         date = Date.to_iso8601(KralukKurkierewicz.Services.updated(service))
         assert sitemap =~ ~r{/uslugi/#{service.slug}</loc>\s*<lastmod>#{date}</lastmod>}
       end
+    end
+
+    test "sitemap lists the home page with the same trailing slash as its canonical", %{
+      conn: conn
+    } do
+      sitemap = conn |> get(~p"/sitemap.xml") |> response(200)
+      home = KralukKurkierewiczWeb.Endpoint.url() <> "/"
+
+      assert sitemap =~ "<loc>#{home}</loc>"
+      assert conn |> get(~p"/") |> html_response(200) =~ ~s(<link rel="canonical" href="#{home}")
     end
   end
 

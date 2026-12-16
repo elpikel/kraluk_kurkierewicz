@@ -88,7 +88,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "stwierdzenie-nabycia-spadku",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-04],
       service: "sprawy-spadkowe",
       also: ~w(zachowek),
       title: "Jak potwierdzić prawo do spadku? Stwierdzenie nabycia spadku krok po kroku",
@@ -182,7 +182,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "upadlosc-konsumencka",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-01],
       service: "upadlosc-konsumencka",
       title: "Upadłość konsumencka - czy pozwala uwolnić się od długów?",
       meta_title: "Upadłość konsumencka - jak uwolnić się od długów?",
@@ -212,9 +212,9 @@ defmodule KralukKurkierewicz.Blog do
     },
     %Post{
       slug: "zawyzony-metraz-scianki-dzialowe",
-      meta_title: "Zawyżony metraż mieszkania - zwrot za ścianki działowe",
+      meta_title: "Powierzchnia pod ściankami działowymi - zwrot od dewelopera",
       author: "milena-kraluk",
-      updated: ~D[2026-12-06],
+      updated: ~D[2026-12-16],
       service: "zawyzony-metraz",
       also: ~w(nieruchomosci prawa-konsumentow),
       title: "Zawyżony metraż przez ścianki działowe. Czy można odzyskać część ceny mieszkania?",
