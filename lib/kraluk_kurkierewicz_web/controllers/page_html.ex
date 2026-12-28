@@ -259,9 +259,7 @@ defmodule KralukKurkierewiczWeb.PageHTML do
     assigns = assign(assigns, name: name, url: url)
 
     ~H"""
-    <a href={@url} rel="noopener" target="_blank">
-      {if @inner_block != [], do: render_slot(@inner_block), else: @name}
-    </a>
+    <a href={@url} rel="noopener" target="_blank" phx-no-format>{if @inner_block != [], do: render_slot(@inner_block), else: @name}</a>
     """
   end
 
