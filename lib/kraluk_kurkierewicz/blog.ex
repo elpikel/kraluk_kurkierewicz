@@ -10,6 +10,8 @@ defmodule KralukKurkierewicz.Blog.Post do
     :excerpt,
     :description,
     :meta_title,
+    # Title for social sharing (`og:title`); nil falls back to the page title.
+    :og_title,
     # `KralukKurkierewicz.Team` slug
     :author,
     # Date of the last substantive content change; nil when never updated.
@@ -43,6 +45,31 @@ defmodule KralukKurkierewicz.Blog do
 
   @posts [
     %Post{
+      slug: "ile-trwa-sprawa-spadkowa",
+      author: "michal-kurkierewicz",
+      service: "sprawy-spadkowe",
+      title: "Ile trwa sprawa spadkowa w sądzie?",
+      meta_title: "Ile trwa sprawa spadkowa w sądzie? Terminy i etapy",
+      og_title: "Ile trwa sprawa spadkowa i co ją wydłuża?",
+      date: ~D[2026-12-28],
+      date_display: "28 grudnia 2026",
+      category: "Prawo spadkowe",
+      excerpt:
+        "Sześć miesięcy, trzy miesiące ogłoszenia, dwa tygodnie na apelację. Sprawdź, które terminy wynikają z przepisów, a co zależy od Ciebie.",
+      description:
+        "Ile trwa sprawa spadkowa w sądzie, kiedy można dostać postanowienie, co wydłuża dział spadku i jak przyspieszyć sprawę. Wyjaśnia kancelaria z Gdańska.",
+      faq: [
+        {"Czy sprawa spadkowa może się skończyć na jednej rozprawie?",
+         "Tak, jeżeli krąg spadkobierców jest jasny, dokumenty są kompletne i nikt nie kwestionuje dziedziczenia."},
+        {"Czy jest termin na założenie sprawy spadkowej?",
+         "Przepisy nie wyznaczają terminu na złożenie wniosku o stwierdzenie nabycia spadku. Osobno biegnie jednak sześciomiesięczny termin na przyjęcie lub odrzucenie spadku, liczony od dnia, w którym spadkobierca dowiedział się o tytule swojego powołania."},
+        {"Czy muszę być na rozprawie spadkowej?",
+         "Co do zasady obecność uczestników nie jest obowiązkowa. Sąd zwykle odbiera jednak od spadkobiercy zapewnienie o znanych mu spadkobiercach i testamentach. Jeżeli nikt się nie stawi, sprawa może się nie zakończyć na pierwszym terminie."},
+        {"Czy można połączyć stwierdzenie nabycia spadku z działem?",
+         "Tak. Jeżeli nabycie spadku nie zostało jeszcze stwierdzone, sąd może to zrobić w toku sprawy o dział spadku. Opłaty pobiera się wtedy od każdego wniosku osobno."}
+      ]
+    },
+    %Post{
       slug: "pomiar-powierzchni-mieszkania-geodeta",
       author: "milena-kraluk",
       service: "zawyzony-metraz",
@@ -73,6 +100,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "dzial-spadku-jak-podzielic-majatek",
       author: "michal-kurkierewicz",
+      updated: ~D[2026-12-28],
       service: "sprawy-spadkowe",
       also: ~w(nieruchomosci),
       title: "Jak podzielić majątek między spadkobierców? Dział spadku krok po kroku",
@@ -88,7 +116,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "stwierdzenie-nabycia-spadku",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-28],
       service: "sprawy-spadkowe",
       also: ~w(zachowek),
       title: "Jak potwierdzić prawo do spadku? Stwierdzenie nabycia spadku krok po kroku",

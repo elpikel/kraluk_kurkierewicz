@@ -16,6 +16,10 @@ defmodule KralukKurkierewiczWeb.PageHTML do
   """
   attr :post, :map, required: true
 
+  def post_body(%{post: %{slug: "ile-trwa-sprawa-spadkowa"}} = assigns) do
+    ile_trwa_sprawa_spadkowa(assigns)
+  end
+
   def post_body(%{post: %{slug: "zwrot-za-metraz-przedawnienie"}} = assigns) do
     zwrot_za_metraz_przedawnienie(assigns)
   end

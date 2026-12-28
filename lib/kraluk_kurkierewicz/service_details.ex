@@ -659,7 +659,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "sprawy-spadkowe" => %{
-      updated: ~D[2026-12-04],
+      updated: ~D[2026-12-28],
       lead: ["milena-kraluk", "michal-kurkierewicz"],
       sections: [
         {"Kto dziedziczy z testamentu, a kto bez testamentu?",

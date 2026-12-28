@@ -65,6 +65,9 @@ defmodule KralukKurkierewicz.Services do
        "WDU20031241152"},
     notariat: {"Ustawa z dnia 14 lutego 1991 r. - Prawo o notariacie", "WDU19910220091"},
     psd: {"Ustawa z dnia 28 lipca 1983 r. o podatku od spadków i darowizn", "WDU19830450207"},
+    skarga:
+      {"Ustawa z dnia 17 czerwca 2004 r. o skardze na naruszenie prawa strony do rozpoznania sprawy w postępowaniu przygotowawczym prowadzonym lub nadzorowanym przez prokuratora i postępowaniu sądowym bez nieuzasadnionej zwłoki",
+       "WDU20041791843"},
     pcc:
       {"Ustawa z dnia 9 września 2000 r. o podatku od czynności cywilnoprawnych",
        "WDU20000860959"},
@@ -1211,7 +1214,8 @@ defmodule KralukKurkierewicz.Services do
 
   # Questions Clients ask about the topics of the pages whose `ServiceDetails`
   # entry has no `:faq` of its own, phrased the way they are typed into a search engine or
-  # an AI assistant. Rendered in the page FAQ and its `FAQPage` JSON-LD - plain text only.
+  # an AI assistant. Rendered in the page FAQ (where
+  # `[label](/path)` becomes a link) and in its `FAQPage` JSON-LD (label only).
   @questions %{
     "prawa-konsumentow" => [
       {"Ile czasu mam na reklamację towaru?",
@@ -1477,7 +1481,7 @@ defmodule KralukKurkierewicz.Services do
       {"Czy trzeba odrzucić spadek także w imieniu dziecka?",
        "Zwykle tak. Udział rodzica, który odrzucił spadek, przypada jego dzieciom, więc aby i one nie odziedziczyły długów, spadek odrzuca się również w ich imieniu - w terminie sześciu miesięcy liczonym od dnia, w którym dziecko zostało powołane do spadku."},
       {"Ile trwa sprawa o stwierdzenie nabycia spadku?",
-       "Gdy krąg spadkobierców jest jasny, a dokumenty kompletne, sąd może wydać postanowienie na pierwszej rozprawie. Spór o ważność testamentu albo konieczność odszukania spadkobierców wydłuża postępowanie."},
+       "Gdy krąg spadkobierców jest jasny, a dokumenty kompletne, sąd może wydać postanowienie na pierwszej rozprawie. Spór o ważność testamentu albo konieczność odszukania spadkobierców wydłuża postępowanie. Więcej w artykule [ile trwa sprawa spadkowa](/blog/ile-trwa-sprawa-spadkowa)."},
       {"Czy testament napisany odręcznie jest ważny?",
        "Tak, jeżeli spadkodawca napisał go w całości pismem ręcznym, podpisał i opatrzył datą. Brak daty nie powoduje nieważności, o ile nie wywołuje wątpliwości co do zdolności spadkodawcy do sporządzenia testamentu, jego treści albo wzajemnego stosunku kilku testamentów. Testament napisany na komputerze i jedynie podpisany jest nieważny."},
       {"Czy testament musi być sporządzony u notariusza?",

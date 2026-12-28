@@ -171,7 +171,11 @@ defmodule KralukKurkierewiczWeb.StructuredData do
     |> put_same_as(member.same_as)
   end
 
-  @doc "`FAQPage` node for arbitrary `{question, answer}` pairs on `path`."
+  @doc """
+  `FAQPage` node for arbitrary `{question, answer}` pairs on `path`. Internal
+  links in answers (`[label](/path)`, see `PageHTML.linked/1`) are reduced to
+  their label.
+  """
   def faq_page(entries, path) do
     %{
       "@type" => "FAQPage",
@@ -181,11 +185,13 @@ defmodule KralukKurkierewiczWeb.StructuredData do
           %{
             "@type" => "Question",
             "name" => question,
-            "acceptedAnswer" => %{"@type" => "Answer", "text" => answer}
+            "acceptedAnswer" => %{"@type" => "Answer", "text" => without_links(answer)}
           }
         end)
     }
   end
+
+  defp without_links(text), do: String.replace(text, ~r/\[([^\]]+)\]\(\/[^)\s]*\)/, "\\1")
 
   @doc "`ProfilePage` node for a partner's page."
   def profile_page(member) do

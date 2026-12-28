@@ -48,6 +48,7 @@ defmodule KralukKurkierewiczWeb.PageController do
         conn
         |> assign(:active_nav, "blog")
         |> assign(:page_title, post.meta_title || branded_title(post.title))
+        |> assign(:og_title, post.og_title)
         |> assign(:meta_description, post.description)
         |> assign(:canonical_path, "/blog/#{post.slug}")
         |> assign(:og_type, "article")

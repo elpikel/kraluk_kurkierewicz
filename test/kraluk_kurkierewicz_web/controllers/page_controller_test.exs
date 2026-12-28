@@ -111,6 +111,29 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       end
     end
 
+    test "the inheritance duration post has its own share title and is linked", %{conn: conn} do
+      path = "/blog/ile-trwa-sprawa-spadkowa"
+      html = conn |> get(path) |> html_response(200)
+
+      assert html =~ ~s(property="og:title" content="Ile trwa sprawa spadkowa i co ją wydłuża?")
+
+      assert html =~
+               ~r{<title[^>]*>\s*Ile trwa sprawa spadkowa w sądzie\? Terminy i etapy\s*</title>}
+
+      assert "FAQPage" in types(json_ld_graph(html))
+
+      for from <- ~w(/blog/stwierdzenie-nabycia-spadku /blog/dzial-spadku-jak-podzielic-majatek) do
+        assert conn |> get(from) |> html_response(200) =~ ~s(href="#{path}")
+        assert html =~ ~s(href="#{from}")
+      end
+
+      service = conn |> get("/uslugi/sprawy-spadkowe") |> html_response(200)
+      assert service =~ ~r{href="#{path}">ile trwa sprawa spadkowa</a>}
+
+      faq = service |> json_ld_graph() |> Enum.find(&(&1["@type"] == "FAQPage"))
+      refute inspect(faq, limit: :infinity, printable_limit: :infinity) =~ "](/"
+    end
+
     test "a post without an FAQ has no FAQPage", %{conn: conn} do
       graph = conn |> get(~p"/blog/upadlosc-konsumencka") |> html_response(200) |> json_ld_graph()
       refute "FAQPage" in types(graph)
