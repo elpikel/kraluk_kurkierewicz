@@ -46,7 +46,7 @@ defmodule KralukKurkierewicz.Blog do
   @posts [
     %Post{
       slug: "ile-trwa-sprawa-spadkowa",
-      author: "michal-kurkierewicz",
+      author: "milena-kraluk",
       service: "sprawy-spadkowe",
       title: "Ile trwa sprawa spadkowa w sądzie?",
       meta_title: "Ile trwa sprawa spadkowa w sądzie? Terminy i etapy",
