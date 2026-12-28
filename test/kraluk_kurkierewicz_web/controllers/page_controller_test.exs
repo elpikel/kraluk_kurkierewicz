@@ -123,6 +123,8 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       assert "FAQPage" in types(json_ld_graph(html))
       assert html =~ ~s(property="article:author" content="Milena Kraluk")
       assert html =~ "plausible-event-miejsce=Blog-srodek"
+      refute html =~ "trzy miesiące ogłoszenia"
+      assert conn |> get("/blog") |> html_response(200) =~ "trzy miesiące ogłoszenia"
       assert conn |> get("/zespol/milena-kraluk") |> html_response(200) =~ ~s(href="#{path}")
 
       for from <- ~w(/blog/stwierdzenie-nabycia-spadku /blog/dzial-spadku-jak-podzielic-majatek) do

@@ -21,6 +21,9 @@ defmodule KralukKurkierewicz.Blog.Post do
     # Other service slugs whose pages should list this post (it answers a
     # question their readers have too). Add only genuinely on-topic pages.
     also: [],
+    # Whether the excerpt also opens the article itself; false keeps it only on
+    # the post lists.
+    excerpt_in_article: true,
     # `{question, answer}` pairs shown under the article and in its `FAQPage`
     # JSON-LD - plain text only.
     faq: []
@@ -56,6 +59,7 @@ defmodule KralukKurkierewicz.Blog do
       category: "Prawo spadkowe",
       excerpt:
         "Sześć miesięcy, trzy miesiące ogłoszenia, dwa tygodnie na apelację. Sprawdź, które terminy wynikają z przepisów, a co zależy od Ciebie.",
+      excerpt_in_article: false,
       description:
         "Ile trwa sprawa spadkowa w sądzie, kiedy można dostać postanowienie, co wydłuża dział spadku i jak przyspieszyć sprawę. Wyjaśnia kancelaria z Gdańska.",
       faq: [
