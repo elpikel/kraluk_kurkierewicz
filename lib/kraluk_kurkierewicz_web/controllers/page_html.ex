@@ -16,6 +16,10 @@ defmodule KralukKurkierewiczWeb.PageHTML do
   """
   attr :post, :map, required: true
 
+  def post_body(%{post: %{slug: "ile-trwa-upadlosc-konsumencka-w-gdansku"}} = assigns) do
+    ile_trwa_upadlosc_konsumencka_w_gdansku(assigns)
+  end
+
   def post_body(%{post: %{slug: "ile-trwa-sprawa-spadkowa"}} = assigns) do
     ile_trwa_sprawa_spadkowa(assigns)
   end

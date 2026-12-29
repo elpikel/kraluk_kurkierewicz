@@ -1423,7 +1423,7 @@ defmodule KralukKurkierewicz.Services do
       {"Czy upadłość konsumencka obejmuje długi wobec ZUS i urzędu skarbowego?",
        "Co do zasady tak - umorzenie może objąć także zaległości podatkowe i składkowe powstałe przed ogłoszeniem upadłości."},
       {"Ile trwa upadłość konsumencka?",
-       "Nie da się tego określić z góry. Czas zależy od kompletności wniosku, liczby wierzycieli i tego, czy trzeba sprzedać majątek; gdy majątku nie ma, postępowanie jest zwykle krótsze. Sam plan spłaty trwa do trzech lat, a w określonych przypadkach od trzech do siedmiu."},
+       "Nie da się tego określić z góry. Czas zależy od kompletności wniosku, liczby wierzycieli i tego, czy trzeba sprzedać majątek; gdy majątku nie ma, postępowanie jest zwykle krótsze. Sam plan spłaty trwa do trzech lat, a w określonych przypadkach od trzech do siedmiu. Więcej w artykule [ile trwa upadłość konsumencka w Gdańsku](/blog/ile-trwa-upadlosc-konsumencka-w-gdansku)."},
       {"Czy długi po upadłości przechodzą na dzieci lub małżonka?",
        "Nie. Sama więź rodzinna nie tworzy obowiązku spłaty cudzych długów. Inaczej jest ze współkredytobiorcą lub poręczycielem - umorzenie zobowiązań upadłego nie zwalnia ich z długu."},
       {"Czy prowadząc jednoosobową działalność gospodarczą, można ogłosić upadłość konsumencką?",

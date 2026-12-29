@@ -45,6 +45,32 @@ defmodule KralukKurkierewicz.Blog do
 
   @posts [
     %Post{
+      slug: "ile-trwa-upadlosc-konsumencka-w-gdansku",
+      author: "michal-kurkierewicz",
+      service: "upadlosc-konsumencka",
+      title: "Ile trwa upadłość konsumencka w Gdańsku?",
+      meta_title: "Ile trwa upadłość konsumencka w Gdańsku? Etapy i terminy",
+      date: ~D[2026-12-30],
+      date_display: "30 grudnia 2026",
+      category: "Upadłość konsumencka",
+      excerpt:
+        "W Sądzie Rejonowym Gdańsk-Północ w Gdańsku od złożenia wniosku do ogłoszenia upadłości średnio mija około 2 miesięcy. Od ogłoszenia upadłości do ustalenia planu spłaty lub umorzenia zobowiązań bez planu spłaty upływa średnio około 16 miesięcy.",
+      description:
+        "Ile trwa upadłość konsumencka w Gdańsku? Czas od wniosku do ogłoszenia upadłości i planu spłaty, etapy postępowania oraz długość spłat.",
+      faq: [
+        {"Które długi pozostaną po oddłużeniu?",
+         "Umorzenie nie obejmuje m.in. alimentów, grzywien orzeczonych przez sąd oraz rent odszkodowawczych związanych z chorobą, niezdolnością do pracy, kalectwem lub śmiercią. Nadal trzeba też naprawić szkodę wynikającą z przestępstwa lub wykroczenia stwierdzonego prawomocnym orzeczeniem. Jeżeli upadły umyślnie pominął dług, a wierzyciel nie uczestniczył w postępowaniu, ten dług również pozostaje do zapłaty."},
+        {"Ile trwa upadłość konsumencka bez majątku?",
+         "Brak majątku może skrócić postępowanie, ponieważ syndyk nie musi organizować sprzedaży. Jeżeli jednak masz możliwości zarobkowe, sąd może ustalić raty. Mediana 471 dni obejmuje sprawy zarówno z majątkiem, jak i bez niego. Nie pozwala określić czasu trwania samej drugiej grupy."},
+        {"Czy mogę wybrać szybszy sąd?",
+         "Nie. Decyduje główny ośrodek podstawowej działalności dłużnika. W przypadku konsumenta domniemywa się, że znajduje się on w miejscu jego zwykłego pobytu."},
+        {"Czy muszę iść na rozprawę?",
+         "Wniosek o ogłoszenie upadłości sąd co do zasady rozpoznaje na posiedzeniu niejawnym. Na późniejszym etapie rozprawa może dotyczyć m.in. ustalenia planu spłaty. Jeżeli otrzymasz wezwanie, sprawdź, czy sąd zobowiązał Cię do osobistego stawiennictwa."},
+        {"Co, jeśli stracę pracę w trakcie planu?",
+         "Jeśli nie możesz wykonywać planu, możesz wystąpić o jego zmianę. Sąd może wydłużyć okres spłaty o maksymalnie 18 miesięcy. Gdy przeszkoda jest trwała i wynika z okoliczności od Ciebie niezależnych, na Twój wniosek sąd może uchylić plan i umorzyć pozostałe zobowiązania podlegające oddłużeniu."}
+      ]
+    },
+    %Post{
       slug: "ile-trwa-sprawa-spadkowa",
       author: "milena-kraluk",
       service: "sprawy-spadkowe",
@@ -210,7 +236,7 @@ defmodule KralukKurkierewicz.Blog do
     %Post{
       slug: "upadlosc-konsumencka",
       author: "michal-kurkierewicz",
-      updated: ~D[2026-12-01],
+      updated: ~D[2026-12-30],
       service: "upadlosc-konsumencka",
       title: "Upadłość konsumencka - czy pozwala uwolnić się od długów?",
       meta_title: "Upadłość konsumencka - jak uwolnić się od długów?",

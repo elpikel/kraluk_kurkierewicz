@@ -142,6 +142,28 @@ defmodule KralukKurkierewiczWeb.PageControllerTest do
       refute inspect(faq, limit: :infinity, printable_limit: :infinity) =~ "](/"
     end
 
+    test "the bankruptcy duration post has tables, an upsell, an FAQ and is listed", %{conn: conn} do
+      path = "/blog/ile-trwa-upadlosc-konsumencka-w-gdansku"
+      html = conn |> get(path) |> html_response(200)
+
+      assert html =~ ~s(id="tabela-czas")
+      assert html =~ ~s(id="tabela-okres-splaty")
+      assert html =~ "plausible-event-miejsce=Blog-srodek"
+      assert html =~ ~s(property="article:author" content="Michał Kurkierewicz")
+      assert "FAQPage" in types(json_ld_graph(html))
+
+      for from <- ~w(/blog /zespol/michal-kurkierewicz /uslugi/upadlosc-konsumencka
+                     /blog/upadlosc-konsumencka) do
+        assert conn |> get(from) |> html_response(200) =~ ~s(href="#{path}")
+      end
+
+      assert conn |> get("/blog/upadlosc-konsumencka") |> html_response(200) =~
+               ~r{href="#{path}">\s*czasu potrzebnego do uzyskania oddłużenia\s*</a>}
+
+      assert conn |> get("/uslugi/upadlosc-konsumencka") |> html_response(200) =~
+               ~r{href="#{path}">ile trwa upadłość konsumencka w Gdańsku</a>}
+    end
+
     test "a post without an FAQ has no FAQPage", %{conn: conn} do
       graph = conn |> get(~p"/blog/upadlosc-konsumencka") |> html_response(200) |> json_ld_graph()
       refute "FAQPage" in types(graph)

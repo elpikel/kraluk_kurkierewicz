@@ -523,7 +523,7 @@ defmodule KralukKurkierewicz.ServiceDetails do
       ]
     },
     "upadlosc-konsumencka" => %{
-      updated: ~D[2026-11-30],
+      updated: ~D[2026-12-30],
       lead: "michal-kurkierewicz",
       sections: [
         {"Jak krok po kroku przebiega upadłość konsumencka?",
